@@ -229,6 +229,9 @@
           Nội dung câu hỏi...
         </div>
 
+        <!-- Optional Visual (Inline SVG Diagram or Styled Table) -->
+        <div id="q-visual" class="hidden my-2"></div>
+
         <!-- Interactive Area (MCQ / True-False / Short Answer) -->
         <div id="q-interactive"></div>
 
@@ -354,7 +357,7 @@
     ];
 
     const QUESTIONS = [
-      // ==================== BÀI 1 ====================
+      // ==================== BÀI 1 (12 CÂU: 8 MCQ, 2 TF, 2 SHORT) ====================
       {
         id: "b1_p1_1", lessonId: 1, part: 1, type: "mcq",
         q: "Ở cấp độ phân tử, thông tin di truyền được truyền từ tế bào mẹ sang tế bào con nhờ cơ chế:",
@@ -379,7 +382,7 @@
           "D. Vì enzyme DNA polymerase chỉ tác dụng lên mạch khuôn 5' → 3'."
         ],
         ans: 0,
-        explain: "Hai mạch khuôn DNA song song ngược chiều nhau, trong khi DNA polymerase chỉ tổng hợp mạch mới theo chiều 5' → 3'. Do đó, trên mạch khuôn 3' → 5' mạch mới tổng hợp liên tục, còn trên mạch khuôn 5' → 3' phải tổng hợp gián đoạn từng đoạn Okazaki."
+        explain: "Hai mạch khuôn DNA song song ngược chiều nhau, trong khi DNA polymerase chỉ tổng hợp mạch mới theo chiều 5' → 3'. Do đó trên mạch khuôn 3' → 5' mạch mới tổng hợp liên tục, còn trên mạch khuôn 5' → 3' phải tổng hợp gián đoạn từng đoạn Okazaki."
       },
       {
         id: "b1_p1_4", lessonId: 1, part: 1, type: "mcq",
@@ -395,6 +398,76 @@
       },
       {
         id: "b1_p1_5", lessonId: 1, part: 1, type: "mcq",
+        q: "Sơ đồ nào sau đây mô tả đúng về giai đoạn kéo dài mạch polynucleotide mới trên một chạc chữ Y trong quá trình tái bản DNA ở sinh vật nhân sơ?",
+        visual: `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <div class="bg-white rounded-lg p-2 border border-slate-200 text-center">
+              <svg viewBox="0 0 150 95" class="w-full h-24 mx-auto">
+                <line x1="10" y1="42" x2="60" y2="42" stroke="#334155" stroke-width="2"/>
+                <line x1="10" y1="54" x2="60" y2="54" stroke="#334155" stroke-width="2"/>
+                <line x1="60" y1="42" x2="132" y2="14" stroke="#334155" stroke-width="2"/>
+                <line x1="60" y1="54" x2="132" y2="82" stroke="#334155" stroke-width="2"/>
+                <text x="4" y="39" font-size="9" fill="#475569">3'</text><text x="4" y="64" font-size="9" fill="#475569">5'</text>
+                <text x="134" y="16" font-size="9" fill="#475569">5'</text><text x="134" y="86" font-size="9" fill="#475569">3'</text>
+                <line x1="120" y1="26" x2="72" y2="44" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrB1)"/>
+                <line x1="120" y1="70" x2="72" y2="52" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrB1)"/>
+                <defs><marker id="arrB1" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563eb"/></marker></defs>
+              </svg>
+              <div class="text-xs font-bold text-slate-700 mt-1">Sơ đồ I</div>
+            </div>
+            <div class="bg-white rounded-lg p-2 border border-slate-200 text-center">
+              <svg viewBox="0 0 150 95" class="w-full h-24 mx-auto">
+                <line x1="10" y1="42" x2="60" y2="42" stroke="#334155" stroke-width="2"/>
+                <line x1="10" y1="54" x2="60" y2="54" stroke="#334155" stroke-width="2"/>
+                <line x1="60" y1="42" x2="132" y2="14" stroke="#334155" stroke-width="2"/>
+                <line x1="60" y1="54" x2="132" y2="82" stroke="#334155" stroke-width="2"/>
+                <text x="4" y="39" font-size="9" fill="#475569">3'</text><text x="4" y="64" font-size="9" fill="#475569">5'</text>
+                <text x="134" y="16" font-size="9" fill="#475569">5'</text><text x="134" y="86" font-size="9" fill="#475569">3'</text>
+                <line x1="122" y1="70" x2="72" y2="52" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrB1)"/>
+                <line x1="72" y1="44" x2="88" y2="38" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrR1)"/>
+                <line x1="93" y1="36" x2="109" y2="30" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrR1)"/>
+                <line x1="113" y1="28" x2="128" y2="22" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrR1)"/>
+                <defs><marker id="arrR1" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#e11d48"/></marker></defs>
+              </svg>
+              <div class="text-xs font-bold text-slate-700 mt-1">Sơ đồ II</div>
+            </div>
+            <div class="bg-white rounded-lg p-2 border border-slate-200 text-center">
+              <svg viewBox="0 0 150 95" class="w-full h-24 mx-auto">
+                <line x1="10" y1="42" x2="60" y2="42" stroke="#334155" stroke-width="2"/>
+                <line x1="10" y1="54" x2="60" y2="54" stroke="#334155" stroke-width="2"/>
+                <line x1="60" y1="42" x2="132" y2="14" stroke="#334155" stroke-width="2"/>
+                <line x1="60" y1="54" x2="132" y2="82" stroke="#334155" stroke-width="2"/>
+                <text x="4" y="39" font-size="9" fill="#475569">3'</text><text x="4" y="64" font-size="9" fill="#475569">5'</text>
+                <text x="134" y="16" font-size="9" fill="#475569">5'</text><text x="134" y="86" font-size="9" fill="#475569">3'</text>
+                <line x1="72" y1="44" x2="122" y2="26" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrB1)"/>
+                <line x1="122" y1="70" x2="106" y2="64" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrR1)"/>
+                <line x1="100" y1="62" x2="84" y2="56" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrR1)"/>
+              </svg>
+              <div class="text-xs font-bold text-slate-700 mt-1">Sơ đồ III</div>
+            </div>
+            <div class="bg-white rounded-lg p-2 border border-slate-200 text-center">
+              <svg viewBox="0 0 150 95" class="w-full h-24 mx-auto">
+                <line x1="10" y1="42" x2="60" y2="42" stroke="#334155" stroke-width="2"/>
+                <line x1="10" y1="54" x2="60" y2="54" stroke="#334155" stroke-width="2"/>
+                <line x1="60" y1="42" x2="132" y2="14" stroke="#334155" stroke-width="2"/>
+                <line x1="60" y1="54" x2="132" y2="82" stroke="#334155" stroke-width="2"/>
+                <text x="4" y="39" font-size="9" fill="#475569">3'</text><text x="4" y="64" font-size="9" fill="#475569">5'</text>
+                <text x="134" y="16" font-size="9" fill="#475569">5'</text><text x="134" y="86" font-size="9" fill="#475569">3'</text>
+                <line x1="72" y1="44" x2="90" y2="37" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrR1)"/>
+                <line x1="96" y1="35" x2="114" y2="28" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrR1)"/>
+                <line x1="72" y1="52" x2="90" y2="59" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrR1)"/>
+                <line x1="96" y1="61" x2="114" y2="68" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrR1)"/>
+              </svg>
+              <div class="text-xs font-bold text-slate-700 mt-1">Sơ đồ IV</div>
+            </div>
+          </div>
+        `,
+        options: ["A. Sơ đồ I.", "B. Sơ đồ II.", "C. Sơ đồ III.", "D. Sơ đồ IV."],
+        ans: 1,
+        explain: "Mạch mới luôn tổng hợp theo chiều 5' → 3' (ngược chiều với mạch khuôn). Ở Sơ đồ II: nhánh dưới khuôn 3'→5' đi vào chạc nên mạch mới tổng hợp liên tục hướng vào chạc; nhánh trên khuôn 5'→3' đi vào chạc nên mạch mới tổng hợp gián đoạn (Okazaki) hướng ra ngoài chạc."
+      },
+      {
+        id: "b1_p1_6", lessonId: 1, part: 1, type: "mcq",
         q: "Khi nói về quá trình tái bản DNA, phát biểu nào sau đây là KHÔNG đúng?",
         options: [
           "A. Nhờ các enzyme tháo xoắn, hai mạch đơn của DNA tách nhau dần tạo nên chạc chữ Y.",
@@ -406,27 +479,45 @@
         explain: "Phát biểu C sai vì DNA polymerase luôn tổng hợp và kéo dài mạch mới theo chiều 5' → 3', không phải 3' → 5'."
       },
       {
-        id: "b1_p1_6", lessonId: 1, part: 1, type: "mcq",
+        id: "b1_p1_7", lessonId: 1, part: 1, type: "mcq",
         q: "Cho một vi khuẩn (không chứa plasmid, DNA cấu tạo từ ¹⁵N) vào môi trường chỉ có ¹⁴N. Sau nhiều thế hệ sinh sản, thu được 2 loại phân tử DNA, trong đó loại DNA chỉ có ¹⁴N nhiều gấp 15 lần loại phân tử DNA có ¹⁵N. Phân tử DNA ban đầu đã tái bản bao nhiêu lần?",
         options: ["A. 16 lần.", "B. 5 lần.", "C. 15 lần.", "D. 4 lần."],
         ans: 1,
         explain: "Sau k lần tái bản, số phân tử DNA có ¹⁵N luôn là 2 (do 2 mạch cũ tách ra); số phân tử chỉ có ¹⁴N là 2^k − 2. Ta có: 2^k − 2 = 15 × 2 = 30 ⇒ 2^k = 32 ⇒ k = 5 lần."
       },
       {
-        id: "b1_p1_7", lessonId: 1, part: 1, type: "mcq",
+        id: "b1_p1_8", lessonId: 1, part: 1, type: "mcq",
         q: "Trong quá trình tái bản DNA, đoạn Okazaki là:",
         options: [
-          "A. Đoạn DNA được tổng hợp liên tục trên mạch DNA.",
+          "A. Đoạn DNA được tổng hợp liên tục trên mạch DNA trong quá trình nhân đôi.",
           "B. Đoạn DNA được tổng hợp gián đoạn theo hướng ngược chiều tháo xoắn DNA trong quá trình nhân đôi.",
-          "C. Đoạn DNA được tổng hợp theo chiều tháo xoắn của DNA.",
-          "D. Đoạn DNA được tổng hợp gián đoạn theo chiều tháo xoắn DNA."
+          "C. Đoạn DNA được tổng hợp theo chiều tháo xoắn của DNA trong quá trình nhân đôi.",
+          "D. Đoạn DNA được tổng hợp một cách gián đoạn theo chiều tháo xoắn của DNA."
         ],
         ans: 1,
         explain: "Trên mạch khuôn 5' → 3', mạch mới tổng hợp theo chiều 5' → 3' tức là ngược chiều tháo xoắn, tạo nên các đoạn ngắn gọi là đoạn Okazaki."
       },
       {
         id: "b1_p2_1", lessonId: 1, part: 2, type: "tf",
-        q: "Quan sát mô hình cấu trúc DNA theo Watson – Crick, cho biết các nhận định sau Đúng hay Sai:",
+        q: "Quan sát sơ đồ cấu trúc DNA theo mô hình Watson – Crick, cho biết các nhận định sau Đúng hay Sai:",
+        visual: `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <svg viewBox="0 0 260 115" class="w-full max-w-sm h-28">
+              <path d="M25,20 C60,20 70,95 110,95 C150,95 160,20 200,20" stroke="#1d4ed8" stroke-width="3.5" fill="none"/>
+              <path d="M25,95 C60,95 70,20 110,20 C150,20 160,95 200,95" stroke="#0f766e" stroke-width="3.5" fill="none"/>
+              <line x1="42" y1="26" x2="42" y2="89" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 2"/>
+              <line x1="110" y1="22" x2="110" y2="93" stroke="#e11d48" stroke-width="2" stroke-dasharray="3 2"/>
+              <line x1="178" y1="26" x2="178" y2="89" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 2"/>
+              <text x="10" y="23" font-size="10" font-weight="bold" fill="#1d4ed8">5'</text>
+              <text x="10" y="98" font-size="10" font-weight="bold" fill="#0f766e">3'</text>
+              <text x="204" y="23" font-size="10" font-weight="bold" fill="#1d4ed8">3'</text>
+              <text x="204" y="98" font-size="10" font-weight="bold" fill="#0f766e">5'</text>
+              <text x="72" y="13" font-size="9" fill="#334155">1 chu kì xoắn = 3,4 nm (10 cặp nu)</text>
+              <text x="218" y="60" font-size="9" fill="#334155">d = 2 nm</text>
+              <text x="65" y="110" font-size="9" fill="#475569">A=T (2 lk H) • G≡C (3 lk H) • 0,34 nm/cặp nu</text>
+            </svg>
+          </div>
+        `,
         items: [
           { text: "a) DNA gồm 2 chuỗi polynucleotide xoắn song song, ngược chiều.", ans: true, exp: "Đúng. Hai mạch DNA có chiều ngược nhau (3'→5' và 5'→3') xoắn đều quanh trục." },
           { text: "b) Liên kết hydrogen trên DNA có tính bền vững giúp nó thực hiện chức năng di truyền một cách thuận lợi.", ans: false, exp: "Sai. Liên kết hydrogen là liên kết yếu, dễ bị phá vỡ để tách 2 mạch khi tái bản và phiên mã; số lượng lớn mới tạo độ bền tương đối." },
@@ -457,7 +548,7 @@
         explain: "Số phân tử DNA con tạo ra = 2 × 2^3 = 16 phân tử. Mỗi phân tử gồm 2 mạch đơn nên tổng số mạch DNA con = 16 × 2 = 32 mạch (cẩn thận bẫy quên nhân 2!)."
       },
 
-      // ==================== BÀI 2 ====================
+      // ==================== BÀI 2 (20 CÂU: 15 MCQ, 3 TF, 2 SHORT) ====================
       {
         id: "b2_p1_1", lessonId: 2, part: 1, type: "mcq",
         q: "Ở sinh vật nhân thực, bộ ba nào sau đây là mã mở đầu với chức năng khởi đầu dịch mã?",
@@ -474,7 +565,26 @@
       },
       {
         id: "b2_p1_3", lessonId: 2, part: 1, type: "mcq",
-        q: "Trong sơ đồ học thuyết trung tâm: DNA —(X)→ mRNA —(Y)→ Chuỗi amino acid, X và Y tương ứng là:",
+        q: "Quan sát sơ đồ học thuyết trung tâm của sinh học phân tử dưới đây. Quá trình X và Y tương ứng đại diện cho những quá trình nào?",
+        visual: `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex justify-center">
+            <svg viewBox="0 0 380 80" class="w-full max-w-md h-20">
+              <rect x="10" y="20" width="80" height="40" rx="10" fill="#1e3a8a"/>
+              <text x="50" y="45" text-anchor="middle" fill="white" font-size="13" font-weight="bold">DNA</text>
+              <line x1="94" y1="40" x2="146" y2="40" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arrCD)"/>
+              <circle cx="120" cy="24" r="11" fill="#f59e0b"/>
+              <text x="120" y="28" text-anchor="middle" fill="white" font-size="11" font-weight="bold">X</text>
+              <rect x="150" y="20" width="80" height="40" rx="10" fill="#0d9488"/>
+              <text x="190" y="45" text-anchor="middle" fill="white" font-size="13" font-weight="bold">mRNA</text>
+              <line x1="234" y1="40" x2="286" y2="40" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arrCD)"/>
+              <circle cx="260" cy="24" r="11" fill="#e11d48"/>
+              <text x="260" y="28" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Y</text>
+              <rect x="290" y="20" width="82" height="40" rx="10" fill="#7c3aed"/>
+              <text x="331" y="44" text-anchor="middle" fill="white" font-size="11" font-weight="bold">Polypeptide</text>
+              <defs><marker id="arrCD" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#0f172a"/></marker></defs>
+            </svg>
+          </div>
+        `,
         options: ["A. X: tái bản, Y: tổng hợp.", "B. X: dịch mã, Y: phiên mã.", "C. X: tổng hợp, Y: sao chép.", "D. X: phiên mã, Y: dịch mã."],
         ans: 3,
         explain: "Từ DNA tổng hợp mRNA là quá trình phiên mã (X); từ mRNA tổng hợp chuỗi polypeptide/amino acid là quá trình dịch mã (Y)."
@@ -516,20 +626,34 @@
       },
       {
         id: "b2_p1_9", lessonId: 2, part: 1, type: "mcq",
+        q: "Amino acid methionine được mã hóa bởi mã bộ ba nào sau đây?",
+        options: ["A. AUU.", "B. AUC.", "C. AUG.", "D. AUA."],
+        ans: 2,
+        explain: "Bộ ba 5'AUG3' vừa là mã mở đầu vừa mã hóa cho amino acid methionine ở sinh vật nhân thực."
+      },
+      {
+        id: "b2_p1_10", lessonId: 2, part: 1, type: "mcq",
         q: "RNA vận chuyển (tRNA) mang amino acid mở đầu tiến vào ribosome có bộ ba đối mã (anticodon) là:",
         options: ["A. UAC.", "B. AUC.", "C. AUA.", "D. CUA."],
         ans: 0,
         explain: "Codon mở đầu trên mRNA là 5'AUG3' nên anticodon bổ sung trên tRNA là 3'UAC5'."
       },
       {
-        id: "b2_p1_10", lessonId: 2, part: 1, type: "mcq",
+        id: "b2_p1_11", lessonId: 2, part: 1, type: "mcq",
         q: "Quá trình tổng hợp chuỗi polypeptide diễn ra ở bộ phận nào trong tế bào nhân thực?",
         options: ["A. Nhân.", "B. Tế bào chất.", "C. Màng tế bào.", "D. Bộ máy Golgi."],
         ans: 1,
         explain: "Quá trình dịch mã (tổng hợp chuỗi polypeptide) diễn ra tại các ribosome trong tế bào chất."
       },
       {
-        id: "b2_p1_11", lessonId: 2, part: 1, type: "mcq",
+        id: "b2_p1_12", lessonId: 2, part: 1, type: "mcq",
+        q: "Bộ ba đối mã đặc hiệu trên phân tử tRNA được gọi là:",
+        options: ["A. codon.", "B. amino acid.", "C. anticodon.", "D. triplet."],
+        ans: 2,
+        explain: "Triplet nằm trên DNA, codon nằm trên mRNA, còn đối mã đặc hiệu trên tRNA gọi là anticodon."
+      },
+      {
+        id: "b2_p1_13", lessonId: 2, part: 1, type: "mcq",
         q: "Câu nào trong các câu sau là KHÔNG đúng?",
         options: [
           "A. Trong quá trình tổng hợp protein, mRNA được dịch mã theo chiều 5' → 3'.",
@@ -541,7 +665,19 @@
         explain: "Câu B sai vì enzyme RNA polymerase luôn tổng hợp mạch RNA mới theo chiều 5' → 3'."
       },
       {
-        id: "b2_p1_12", lessonId: 2, part: 1, type: "mcq",
+        id: "b2_p1_14", lessonId: 2, part: 1, type: "mcq",
+        q: "Cho các sự kiện dịch mã ở tế bào nhân thực: (1) Met-tRNA(UAC) gắn bổ sung với AUG; (2) Tiểu đơn vị lớn kết hợp tiểu đơn vị bé tạo ribosome hoàn chỉnh; (3) Tiểu đơn vị bé gắn mRNA ở vị trí đặc hiệu; (4) Codon thứ 2 gắn anticodon của aa1-tRNA; (5) Ribosome dịch đi 1 codon theo chiều 5'→3'; (6) Hình thành liên kết peptide giữa aa mở đầu và aa1. Thứ tự đúng là:",
+        options: [
+          "A. (3), (1), (2), (4), (6), (5).",
+          "B. (1), (3), (2), (4), (6), (5).",
+          "C. (2), (1), (3), (4), (6), (5).",
+          "D. (5), (2), (1), (4), (6), (3)."
+        ],
+        ans: 0,
+        explain: "Trình tự chuẩn: (3) Tiểu đơn vị bé bám mRNA → (1) Met-tRNA khớp AUG → (2) Tiểu đơn vị lớn ghép vào → (4) aa1-tRNA vào vị trí A → (6) Tạo liên kết peptide → (5) Ribosome trượt sang codon kế tiếp."
+      },
+      {
+        id: "b2_p1_15", lessonId: 2, part: 1, type: "mcq",
         q: "Cho các thông tin: (1) mRNA sau phiên mã trực tiếp làm khuôn dịch mã; (2) Khi ribosome tiếp xúc mã kết thúc thì dịch mã hoàn tất; (3) Amino acid mở đầu được cắt khỏi chuỗi polypeptide vừa tổng hợp; (4) mRNA sau phiên mã được cắt bỏ intron, nối exon. Các thông tin đúng với CẢ tế bào nhân thực và nhân sơ là:",
         options: ["A. (2), (3).", "B. (3), (4).", "C. (1), (4).", "D. (2), (4)."],
         ans: 0,
@@ -559,6 +695,16 @@
       },
       {
         id: "b2_p2_2", lessonId: 2, part: 2, type: "tf",
+        q: "Nói về vật chất di truyền và RNA, các nhận định dưới đây Đúng hay Sai?",
+        items: [
+          { text: "a) Mã di truyền là mã bộ ba.", ans: true, exp: "Đúng. Cứ 3 nucleotide kế tiếp nhau mã hóa cho 1 amino acid (hoặc tín hiệu kết thúc)." },
+          { text: "b) Đơn phân cấu trúc của RNA gồm 4 loại nucleotide là A, U, G, C.", ans: true, exp: "Đúng. RNA không có T mà thay bằng U." },
+          { text: "c) Ở sinh vật nhân thực, amino acid mở đầu cho chuỗi polypeptide là methionine.", ans: true, exp: "Đúng. Ở sinh vật nhân sơ mới là formyl-methionine." },
+          { text: "d) Phân tử tRNA và mRNA là những phân tử có cấu trúc 2 mạch.", ans: false, exp: "Sai. Cả mRNA và tRNA đều có cấu trúc mạch đơn (tRNA có vùng tự bắt cặp bổ sung tạo thùy nhưng vẫn là 1 mạch đơn)." }
+        ]
+      },
+      {
+        id: "b2_p2_3", lessonId: 2, part: 2, type: "tf",
         q: "Nói về quá trình dịch mã, các nhận định dưới đây Đúng hay Sai?",
         items: [
           { text: "a) Dịch mã là quá trình tổng hợp protein, quá trình này chỉ diễn ra trong nhân của tế bào nhân thực.", ans: false, exp: "Sai. Dịch mã diễn ra ở tế bào chất." },
@@ -580,7 +726,7 @@
         explain: "Mỗi ribosome trượt qua 1 lần tạo ra 1 chuỗi polypeptide giống nhau ⇒ 6 ribosome tạo ra 6 chuỗi polypeptide."
       },
 
-      // ==================== BÀI 3 ====================
+      // ==================== BÀI 3 (13 CÂU: 5 MCQ, 4 TF, 4 SHORT) ====================
       {
         id: "b3_p1_1", lessonId: 3, part: 1, type: "mcq",
         q: "Quá trình điều hòa biểu hiện gene ở sinh vật thực chất là:",
@@ -657,6 +803,16 @@
         ]
       },
       {
+        id: "b3_p2_4", lessonId: 3, part: 2, type: "tf",
+        q: "Về ý nghĩa sinh học và ứng dụng thực tiễn của sự điều hòa biểu hiện gene, mỗi nhận định sau Đúng hay Sai?",
+        items: [
+          { text: "a) Ở sinh vật nhân sơ, các gene cấu trúc cùng tham gia một con đường chuyển hóa thường phân bố liền nhau trong một operon giúp tiết kiệm năng lượng và phối hợp tổng hợp đồng thời các enzyme liên quan.", ans: true, exp: "Đúng. Giúp tế bào nhân sơ phản ứng nhanh và tiết kiệm năng lượng với thay đổi môi trường." },
+          { text: "b) Ở sinh vật đa bào nhân thực, sự điều hòa biểu hiện gene chính xác theo không gian và thời gian quyết định quá trình biệt hóa tế bào hình thành các mô và cơ quan từ một hợp tử ban đầu.", ans: true, exp: "Đúng. Các tế bào có cùng hệ gene nhưng biểu hiện các tập hợp gene khác nhau tạo nên các mô/cơ quan chuyên hóa." },
+          { text: "c) Đột biến làm tăng cường hoạt tính của gene tiền ung thư (proto-oncogene) thành oncogene khiến tế bào phân chia mất kiểm soát là một biểu hiện của sự rối loạn điều hòa biểu hiện gene.", ans: true, exp: "Đúng. Rối loạn biểu hiện gene kiểm soát chu kỳ tế bào dẫn đến khối u và ung thư." },
+          { text: "d) Việc bổ sung hormone sinh dục đực (testosterone) vào thức ăn để kích thích cá rô phi phát triển thành cá đực là ứng dụng gây đột biến nhân tạo làm biến đổi bộ NST ở cá.", ans: false, exp: "Sai. Đây là ứng dụng điều hòa biểu hiện gene bằng hormone sinh dục, không làm thay đổi bộ NST." }
+        ]
+      },
+      {
         id: "b3_p3_1", lessonId: 3, part: 3, type: "short",
         q: "Trong cấu trúc của operon Lac ở vi khuẩn E. coli, có bao nhiêu gene cấu trúc trực tiếp tham gia mã hóa cho các chuỗi polypeptide của các enzyme vận chuyển và chuyển hóa đường lactose?",
         ans: "3",
@@ -664,18 +820,24 @@
       },
       {
         id: "b3_p3_2", lessonId: 3, part: 3, type: "short",
+        q: "Trong cơ chế điều hòa hoạt động của operon Lac, một phân tử protein ức chế (lacI) bình thường sở hữu tối thiểu bao nhiêu miền chức năng đặc hiệu (gồm miền liên kết với chất cảm ứng và miền liên kết với vùng vận hành)?",
+        ans: "2",
+        explain: "Protein ức chế có tối thiểu 2 miền chức năng đặc hiệu: 1 miền liên kết với vùng vận hành O và 1 miền liên kết với chất cảm ứng allolactose."
+      },
+      {
+        id: "b3_p3_3", lessonId: 3, part: 3, type: "short",
         q: "Trong một chu kỳ phân bào, khi môi trường có lactose, nếu gene cấu trúc lacZ phiên mã 15 lần thì nhóm gene lacZ, lacY, lacA phiên mã tạo ra tổng số bao nhiêu phân tử mRNA chung cho toàn operon?",
         ans: "15",
         explain: "Mỗi lần phiên mã cả 3 gene tạo ra 1 phân tử mRNA chung ⇒ 15 lần phiên mã tạo ra 15 phân tử mRNA."
       },
       {
-        id: "b3_p3_3", lessonId: 3, part: 3, type: "short",
+        id: "b3_p3_4", lessonId: 3, part: 3, type: "short",
         q: "Xét 5 chủng E. coli đột biến khi KHÔNG có lactose: (1) Mất hoàn toàn vùng P; (2) Hỏng vùng O khiến protein ức chế không bám được; (3) Đột biến lacI làm protein ức chế mất khả năng liên kết O; (4) Đột biến vùng P của lacI làm lacI không phiên mã; (5) Đột biến sai nghĩa ở lacZ, P và O bình thường. Có bao nhiêu chủng vẫn tiến hành phiên mã cụm gene cấu trúc Z, Y, A?",
         ans: "3",
         explain: "Các chủng vẫn phiên mã khi không có lactose là: Chủng (2), Chủng (3) và Chủng (4). Chủng (1) mất P không phiên mã được; Chủng (5) bị protein ức chế khóa bình thường."
       },
 
-      // ==================== BÀI 4 ====================
+      // ==================== BÀI 4 (12 CÂU: 9 MCQ, 2 TF, 1 SHORT) ====================
       {
         id: "b4_p1_1", lessonId: 4, part: 1, type: "mcq",
         q: "Những biến đổi trong cấu trúc của gene, liên quan đến một hoặc một số cặp nucleotide gọi là:",
@@ -730,7 +892,46 @@
       },
       {
         id: "b4_p1_7", lessonId: 4, part: 1, type: "mcq",
-        q: "Phát biểu nào dưới đây mô tả nguyên nhân hình thành tế bào hồng cầu hình liềm ở người?",
+        q: "Trong cơ chế điều hòa hoạt động của operon Lac ở vi khuẩn E. coli, đột biến xảy ra ở vị trí nào sau đây của operon có thể làm cho các gene cấu trúc Z, Y, A phiên mã ngay cả khi môi trường không có lactose?",
+        options: ["A. Gene cấu trúc A.", "B. Vùng vận hành.", "C. Gene cấu trúc Y.", "D. Gene cấu trúc Z."],
+        ans: 1,
+        explain: "Đột biến làm hỏng vùng vận hành (O) khiến protein ức chế không thể bám vào để khóa operon ⇒ các gene Z, Y, A phiên mã liên tục."
+      },
+      {
+        id: "b4_p1_8", lessonId: 4, part: 1, type: "mcq",
+        q: "Một đột biến gene xảy ra trong gene quy định tổng hợp chất ức chế làm cho sản phẩm của gene này không gắn được vào vùng vận hành của operon Lac ở vi khuẩn E. coli. Hậu quả của đột biến này là:",
+        options: [
+          "A. các gene cấu trúc trong operon Lac biểu hiện liên tục.",
+          "B. các gene cấu trúc trong operon Lac không biểu hiện.",
+          "C. các gene cấu trúc trong operon Lac biểu hiện yếu đi.",
+          "D. các gene cấu trúc trong operon Lac chỉ biểu hiện khi có lactose."
+        ],
+        ans: 0,
+        explain: "Protein ức chế không gắn được vào vùng O nên không ngăn cản được RNA polymerase ⇒ các gene cấu trúc luôn phiên mã (biểu hiện liên tục)."
+      },
+      {
+        id: "b4_p1_9", lessonId: 4, part: 1, type: "mcq",
+        q: "Hình dưới đây cho thấy các tế bào hồng cầu bình thường (bên trái) và hồng cầu hình liềm (bên phải). Phát biểu nào mô tả đúng nguyên nhân hình thành hồng cầu hình liềm?",
+        visual: `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-center gap-8">
+            <div class="text-center">
+              <svg viewBox="0 0 110 80" class="w-24 h-20 mx-auto">
+                <circle cx="32" cy="28" r="16" fill="#dc2626"/><circle cx="32" cy="28" r="7" fill="#fca5a5"/>
+                <circle cx="74" cy="28" r="16" fill="#dc2626"/><circle cx="74" cy="28" r="7" fill="#fca5a5"/>
+                <circle cx="53" cy="56" r="16" fill="#dc2626"/><circle cx="53" cy="56" r="7" fill="#fca5a5"/>
+              </svg>
+              <div class="text-xs font-bold text-slate-600">Hồng cầu bình thường</div>
+            </div>
+            <div class="text-center">
+              <svg viewBox="0 0 110 80" class="w-24 h-20 mx-auto">
+                <path d="M22,18 C42,14 48,38 30,52 C38,38 34,24 22,18 Z" fill="#b91c1c"/>
+                <path d="M62,16 C82,12 88,36 70,50 C78,36 74,22 62,16 Z" fill="#b91c1c"/>
+                <path d="M40,56 C55,44 76,50 82,66 C70,56 54,54 40,56 Z" fill="#b91c1c"/>
+              </svg>
+              <div class="text-xs font-bold text-rose-700">Hồng cầu hình liềm</div>
+            </div>
+          </div>
+        `,
         options: [
           "A. Các tế bào hồng cầu đã bị tổn thương.",
           "B. Các tế bào hồng cầu trong dung dịch ưu trương.",
@@ -752,7 +953,38 @@
       },
       {
         id: "b4_p2_2", lessonId: 4, part: 2, type: "tf",
-        q: "Bảng số bản sao mRNA của operon Lac (Không lactose / Có lactose): Kiểu dại (0 / 100); Chủng I (100 / 100); Chủng II (100 / 100); Chủng III (0 / 0). Các phát biểu sau Đúng hay Sai?",
+        q: "Xét chủng vi khuẩn E. coli kiểu dại và 3 chủng đột biến (I, II, III) qua bảng số bản sao mRNA của operon Lac dưới đây. Các phát biểu sau Đúng hay Sai?",
+        visual: `
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-center border-collapse border border-slate-200 rounded-xl overflow-hidden">
+              <thead class="bg-slate-100 text-slate-800 font-bold">
+                <tr>
+                  <th class="border border-slate-200 p-2 text-left">Chủng vi khuẩn E. coli</th>
+                  <th class="border border-slate-200 p-2">Kiểu dại</th>
+                  <th class="border border-slate-200 p-2">(I)</th>
+                  <th class="border border-slate-200 p-2">(II)</th>
+                  <th class="border border-slate-200 p-2">(III)</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white">
+                <tr>
+                  <td class="border border-slate-200 p-2 text-left font-medium">Số bản sao mRNA khi KHÔNG có lactose</td>
+                  <td class="border border-slate-200 p-2">0</td>
+                  <td class="border border-slate-200 p-2 font-bold text-rose-600">100</td>
+                  <td class="border border-slate-200 p-2 font-bold text-rose-600">100</td>
+                  <td class="border border-slate-200 p-2">0</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-200 p-2 text-left font-medium">Số bản sao mRNA khi CÓ lactose</td>
+                  <td class="border border-slate-200 p-2 font-bold text-emerald-600">100</td>
+                  <td class="border border-slate-200 p-2 font-bold text-emerald-600">100</td>
+                  <td class="border border-slate-200 p-2 font-bold text-emerald-600">100</td>
+                  <td class="border border-slate-200 p-2 font-bold text-rose-600">0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `,
         items: [
           { text: "a) Chủng (I) đột biến ở gene điều hòa.", ans: false, exp: "Sai. Không thể khẳng định chắc chắn chỉ do gene điều hòa vì có thể do đột biến ở vùng vận hành O." },
           { text: "b) Chủng (II) có thể đột biến ở vùng vận hành của operon.", ans: true, exp: "Đúng. Hỏng vùng O khiến protein ức chế không bám được nên phiên mã liên tục (100/100)." },
@@ -767,7 +999,7 @@
         explain: "Lần 1: A-T → A-5BU; Lần 2: A-5BU → G-5BU; Lần 3: G-5BU → G-C. Vậy cần tối thiểu 3 lần tái bản."
       },
 
-      // ==================== BÀI 5 ====================
+      // ==================== BÀI 5 (17 CÂU: 13 MCQ, 2 TF, 2 SHORT) ====================
       {
         id: "b5_p1_1", lessonId: 5, part: 1, type: "mcq",
         q: "Trong tách dòng và tạo DNA tái tổ hợp, loại vector được sử dụng phổ biến nhất là:",
@@ -784,6 +1016,54 @@
       },
       {
         id: "b5_p1_3", lessonId: 5, part: 1, type: "mcq",
+        q: "Khi nói về vai trò của vector plasmid trong công nghệ DNA tái tổ hợp, phát biểu nào sau đây là đúng?",
+        options: [
+          "A. Nếu không có vector plasmid thì gene cần chuyển sẽ tạo ra quá nhiều sản phẩm.",
+          "B. Nhờ có vector plasmid mà gene cần chuyển gắn được vào DNA vùng nhân của tế bào nhận.",
+          "C. Nhờ có vector plasmid mà gene cần chuyển được nhân lên trong tế bào nhận.",
+          "D. Nếu không có vector plasmid thì tế bào nhận không phân chia được."
+        ],
+        ans: 2,
+        explain: "Plasmid có khả năng tự nhân đôi độc lập trong tế bào chất vi khuẩn nên giúp nhân nhanh số lượng bản sao gene cần chuyển."
+      },
+      {
+        id: "b5_p1_4", lessonId: 5, part: 1, type: "mcq",
+        q: "DNA tái tổ hợp là:",
+        options: [
+          "A. một phân tử DNA dạng thẳng, được lắp ráp từ các đoạn DNA lấy từ các tế bào khác nhau.",
+          "B. một phân tử DNA lớn, được lắp ráp từ các đoạn DNA lấy từ các tế bào khác nhau.",
+          "C. một phân tử DNA nhỏ, được lắp ráp từ các đoạn DNA lấy từ các tế bào khác nhau.",
+          "D. một phân tử DNA nhỏ, được lắp ráp từ các đoạn RNA lấy từ các tế bào khác nhau."
+        ],
+        ans: 2,
+        explain: "DNA tái tổ hợp là phân tử DNA nhỏ được tạo thành bằng cách nối đoạn DNA (gene cần chuyển) với DNA vector từ các nguồn tế bào khác nhau."
+      },
+      {
+        id: "b5_p1_5", lessonId: 5, part: 1, type: "mcq",
+        q: "Vector là một phân tử DNA có kích thước:",
+        options: [
+          "A. nhỏ, chỉ tái bản cùng với sự phân chia của tế bào.",
+          "B. lớn, luôn hoạt động độc lập không liên quan đến hệ gene tế bào.",
+          "C. nhỏ, có khả năng tái bản độc lập với hệ gene của tế bào cũng như có thể gắn vào hệ gene của tế bào.",
+          "D. lớn, không có khả năng tái bản độc lập với hệ gene của tế bào."
+        ],
+        ans: 2,
+        explain: "Vector (như plasmid, phage) có kích thước nhỏ, dễ thao tác và có thể tự nhân đôi độc lập hoặc cài vào hệ gene tế bào chủ."
+      },
+      {
+        id: "b5_p1_6", lessonId: 5, part: 1, type: "mcq",
+        q: "Plasmid được dùng trong công nghệ DNA tái tổ hợp vì plasmid là phân tử DNA dạng vòng, có kích thước:",
+        options: [
+          "A. nhỏ, thường có trong tế bào chất của vi khuẩn, có khả năng tái bản độc lập với hệ gene của tế bào.",
+          "B. lớn, thường có trong tế bào chất của tế bào thực vật.",
+          "C. nhỏ, thường có trong lục lạp của tế bào thực vật.",
+          "D. nhỏ, thường có trong tế bào chất vi khuẩn, chỉ nhân đôi khi tế bào phân chia."
+        ],
+        ans: 0,
+        explain: "Plasmid là DNA vòng kép nhỏ nằm trong tế bào chất vi khuẩn và tái bản độc lập với DNA vùng nhân."
+      },
+      {
+        id: "b5_p1_7", lessonId: 5, part: 1, type: "mcq",
         q: "Trong công nghệ gene, các enzyme được sử dụng trong bước tạo DNA tái tổ hợp là:",
         options: [
           "A. enzyme restrictase và enzyme DNA-polymerase.",
@@ -795,7 +1075,7 @@
         explain: "Enzyme restrictase dùng để cắt DNA, còn enzyme ligase dùng để nối tạo phân tử DNA tái tổ hợp."
       },
       {
-        id: "b5_p1_4", lessonId: 5, part: 1, type: "mcq",
+        id: "b5_p1_8", lessonId: 5, part: 1, type: "mcq",
         q: "Trong công nghệ gene, sau khi tách chiết vector và gene cần chuyển, người ta phải xử lí chúng bằng cùng một loại enzyme restrictase để:",
         options: [
           "A. nối hai loại DNA tạo ra DNA tái tổ hợp.",
@@ -807,7 +1087,7 @@
         explain: "Dùng cùng một loại restrictase sẽ tạo ra các đầu dính có trình tự nucleotide bổ sung để dễ dàng khớp nối với nhau."
       },
       {
-        id: "b5_p1_5", lessonId: 5, part: 1, type: "mcq",
+        id: "b5_p1_9", lessonId: 5, part: 1, type: "mcq",
         q: "Đặc điểm nào sau đây KHÔNG phải của plasmid?",
         options: [
           "A. Là dạng DNA chỉ có ở tế bào nhân thực.",
@@ -819,7 +1099,19 @@
         explain: "Plasmid chủ yếu có ở tế bào vi khuẩn (sinh vật nhân sơ), không phải chỉ có ở tế bào nhân thực."
       },
       {
-        id: "b5_p1_6", lessonId: 5, part: 1, type: "mcq",
+        id: "b5_p1_10", lessonId: 5, part: 1, type: "mcq",
+        q: "Trong công nghệ DNA tái tổ hợp, hai đoạn DNA được cắt ra từ hai phân tử DNA cho và nhận chỉ có thể kết hợp lại thành DNA tái tổ hợp khi:",
+        options: [
+          "A. có sự xúc tác của enzyme restrictase.",
+          "B. có sự xúc tác của enzyme ligase.",
+          "C. có trình tự nucleotide không bổ sung cho nhau.",
+          "D. có sự xúc tác của muối CaCl2."
+        ],
+        ans: 1,
+        explain: "Enzyme ligase xúc tác tạo liên kết cộng hóa trị (phosphodiester) nối kín 2 đoạn DNA thành DNA tái tổ hợp."
+      },
+      {
+        id: "b5_p1_11", lessonId: 5, part: 1, type: "mcq",
         q: "Khâu nào dưới đây KHÔNG nằm trong các bước cần tiến hành của công nghệ DNA tái tổ hợp?",
         options: [
           "A. Tạo DNA tái tổ hợp.",
@@ -829,6 +1121,30 @@
         ],
         ans: 3,
         explain: "Công nghệ DNA tái tổ hợp gồm 3 bước A, B, C. Tạo dòng thuần chủng thuộc phương pháp chọn giống truyền thống."
+      },
+      {
+        id: "b5_p1_12", lessonId: 5, part: 1, type: "mcq",
+        q: "Để chuyển DNA tái tổ hợp vào tế bào nhận, người ta có thể sử dụng phương pháp tải nạp. Phương pháp tải nạp sử dụng vector là:",
+        options: [
+          "A. vi khuẩn lây nhiễm virus khi mang gene cần chuyển.",
+          "B. virus lây nhiễm vi khuẩn khi không mang gene cần chuyển.",
+          "C. vi khuẩn lây nhiễm virus khi không mang gene cần chuyển.",
+          "D. virus lây nhiễm vi khuẩn khi chúng mang gene cần chuyển và xâm nhập vào tế bào chủ (vi khuẩn)."
+        ],
+        ans: 3,
+        explain: "Tải nạp (transduction) dùng thể thực khuẩn (virus kí sinh vi khuẩn) mang gene tái tổ hợp bơm vào tế bào chủ vi khuẩn."
+      },
+      {
+        id: "b5_p1_13", lessonId: 5, part: 1, type: "mcq",
+        q: "Sau khi DNA tái tổ hợp được đưa vào tế bào nhận, nó sẽ:",
+        options: [
+          "A. thực hiện tiếp việc cắt và nối để tạo DNA tái tổ hợp hoàn chỉnh.",
+          "B. luôn di chuyển vào nhân và gắn vào hệ gene tế bào chủ.",
+          "C. tham gia cấu tạo nên NST của tế bào nhận.",
+          "D. tổng hợp protein do gene chuyển quy định."
+        ],
+        ans: 3,
+        explain: "Trong tế bào nhận, gene cần chuyển trên DNA tái tổ hợp sẽ phiên mã và dịch mã để tổng hợp protein mong muốn."
       },
       {
         id: "b5_p2_1", lessonId: 5, part: 2, type: "tf",
@@ -863,7 +1179,7 @@
         explain: "Gồm 3 thành phần: (1) Restrictase, (2) Ligase, (4) Plasmid. Bước cắt-nối tạo DNA tái tổ hợp không dùng đơn phân nucleotide tự do."
       },
 
-      // ==================== BÀI 7 ====================
+      // ==================== BÀI 7 (13 CÂU: 5 MCQ, 4 TF, 4 SHORT) ====================
       {
         id: "b7_p1_1", lessonId: 7, part: 1, type: "mcq",
         q: "Ở sinh vật nhân thực, thành phần hóa học chính cấu tạo nên nhiễm sắc thể là:",
@@ -921,12 +1237,32 @@
       },
       {
         id: "b7_p2_2", lessonId: 7, part: 2, type: "tf",
+        q: "Khi nói về các vùng cấu trúc chức năng đặc thù trên nhiễm sắc thể, mỗi nhận định sau Đúng hay Sai?",
+        items: [
+          { text: "a) Vùng dị nhiễm sắc là vùng chứa các nucleosome xếp sát nhau, đóng gói chặt chẽ và thường chứa các gene bị bất hoạt hoặc vùng không mã hóa.", ans: true, exp: "Đúng. Vùng dị nhiễm sắc nén chặt nên ít hoặc không phiên mã." },
+          { text: "b) Trình tự tâm động (centromere) là vị trí liên kết với thoi phân bào, đảm bảo cho sự phân li đồng đều của các chromatid về hai cực tế bào.", ans: true, exp: "Đúng. Tâm động gắn sợi tơ thoi phân bào giúp NST di chuyển chính xác." },
+          { text: "c) Trình tự đầu mút (telomere) giúp bảo vệ đầu mút NST và ngăn ngừa các NST dính vào nhau; sự ngắn dần của telomere sau các lần phân bào liên quan đến quá trình lão hóa.", ans: true, exp: "Đúng. Telomere bảo vệ ổn định cấu trúc NST và ngắn dần theo tuổi tế bào sinh dưỡng." },
+          { text: "d) Một đột biến làm mất hoàn toàn trình tự tâm động của một NST sẽ kích thích NST đó nhân đôi nhiều lần hơn trong chu kỳ tế bào.", ans: false, exp: "Sai. Mất tâm động khiến NST không gắn được vào thoi phân bào và bị tiêu biến/thất lạc." }
+        ]
+      },
+      {
+        id: "b7_p2_3", lessonId: 7, part: 2, type: "tf",
         q: "Khi phân tích sự vận động của nhiễm sắc thể trong cơ chế di truyền cấp độ tế bào và cơ thể:",
         items: [
           { text: "a) Trong nguyên phân, phân tử DNA tái bản ở pha S kéo theo sự nhân đôi NST thành NST kép, sau đó phân li đồng đều ở kỳ sau giúp duy trì ổn định bộ NST qua các thế hệ tế bào.", ans: true, exp: "Đúng. Đây là cơ chế duy trì ổn định bộ NST 2n qua nguyên phân." },
           { text: "b) Ở sinh vật sinh sản hữu tính, sự phối hợp giữa nguyên phân, giảm phân và thụ tinh là cơ chế duy trì ổn định bộ NST lưỡng bội (2n) đặc trưng của loài qua các thế hệ cá thể.", ans: true, exp: "Đúng. Giảm phân tạo giao tử n, thụ tinh khôi phục 2n, nguyên phân giúp cơ thể lớn lên." },
           { text: "c) Hiện tượng trao đổi chéo giữa hai chromatid không chị em của cặp NST tương đồng ở kỳ đầu giảm phân I là nguyên nhân trực tiếp làm thay đổi số lượng NST đơn bội trong giao tử.", ans: false, exp: "Sai. Trao đổi chéo chỉ làm hoán vị gene tạo biến dị tổ hợp, không làm thay đổi số lượng NST." },
           { text: "d) Một tế bào sinh dưỡng ở người bình thường (2n = 46) đang ở kỳ sau của quá trình nguyên phân có chứa 92 nhiễm sắc thể đơn và 92 tâm động.", ans: true, exp: "Đúng. 46 NST kép tách tâm động thành 92 NST đơn, mỗi NST đơn có 1 tâm động." }
+        ]
+      },
+      {
+        id: "b7_p2_4", lessonId: 7, part: 2, type: "tf",
+        q: "Về sự sắp xếp của gene trên nhiễm sắc thể và ý nghĩa di truyền, mỗi nhận định sau Đúng hay Sai?",
+        items: [
+          { text: "a) Các gene được sắp xếp kế tiếp nhau theo chiều dọc (tuyến tính) trên phân tử DNA của nhiễm sắc thể.", ans: true, exp: "Đúng. Các gene phân bố dọc theo chiều dài NST tại các locus xác định." },
+          { text: "b) Trên cặp nhiễm sắc thể tương đồng, hai allele cùng định vị tại một locus luôn có trình tự nucleotide hoàn toàn giống nhau.", ans: false, exp: "Sai. Ở cơ thể dị hợp (Aa), hai allele cùng locus có trình tự nucleotide khác nhau." },
+          { text: "c) Do các gene nằm trên NST nên sự vận động của NST trong giảm phân và thụ tinh chi phối quy luật vận động và truyền đạt thông tin di truyền của các gene.", ans: true, exp: "Đúng. Đây là cơ sở tế bào học của các quy luật di truyền." },
+          { text: "d) Xét một cặp NST tương đồng mang 3 cặp gene dị hợp Aa, Bb, Dd; khi tế bào bước vào kỳ giữa của giảm phân I, cặp NST kép tương đồng này chứa tổng cộng 12 allele của các gene trên.", ans: true, exp: "Đúng. Sau nhân đôi có 2 NST kép = 4 chromatid, mỗi chromatid mang 3 allele ⇒ 4 × 3 = 12 allele." }
         ]
       },
       {
@@ -937,18 +1273,24 @@
       },
       {
         id: "b7_p3_2", lessonId: 7, part: 3, type: "short",
+        q: "Dưới kính hiển vi điện tử, chuỗi nucleosome (sợi cơ bản) của nhiễm sắc thể ở sinh vật nhân thực có đường kính là bao nhiêu nanômét (nm)?",
+        ans: "10",
+        explain: "Chuỗi nucleosome (sợi cơ bản) có đường kính khoảng 10 nm."
+      },
+      {
+        id: "b7_p3_3", lessonId: 7, part: 3, type: "short",
         q: "Một đoạn phân tử DNA quấn quanh 5 hạt nucleosome liên tiếp. Biết đoạn DNA nối giữa hai nucleosome kề tiếp dài trung bình 54 cặp nucleotide (bp) và đoạn DNA quấn quanh mỗi nucleosome dài 146 cặp nucleotide. Tổng số cặp nucleotide của đoạn DNA trên là bao nhiêu?",
         ans: "946",
         explain: "5 hạt nucleosome liên tiếp có 4 đoạn nối ở giữa. Tổng số cặp nu = 5 × 146 + 4 × 54 = 730 + 216 = 946 cặp nucleotide."
       },
       {
-        id: "b7_p3_3", lessonId: 7, part: 3, type: "short",
+        id: "b7_p3_4", lessonId: 7, part: 3, type: "short",
         q: "Một tế bào sinh tinh ở người bình thường (2n = 46) đang ở kỳ giữa của quá trình giảm phân I. Số lượng nhiễm sắc tử chị em (chromatid) có trong tế bào này là bao nhiêu?",
         ans: "92",
         explain: "Ở kỳ giữa giảm phân I, tế bào có 2n = 46 NST kép ⇒ Số chromatid = 46 × 2 = 92."
       },
 
-      // ==================== BÀI 8 ====================
+      // ==================== BÀI 8 (14 CÂU: 4 MCQ, 3 TF, 7 SHORT) ====================
       {
         id: "b8_p1_1", lessonId: 8, part: 1, type: "mcq",
         q: "Đối tượng nghiên cứu chủ yếu được G. Mendel sử dụng để phát hiện ra các quy luật di truyền đặt nền móng cho di truyền học hiện đại là:",
@@ -970,6 +1312,18 @@
       },
       {
         id: "b8_p1_3", lessonId: 8, part: 1, type: "mcq",
+        q: "Trong thí nghiệm lai hai cặp tính trạng của Mendel ở đậu Hà Lan (hạt vàng, vỏ trơn × hạt xanh, vỏ nhăn), cơ sở tế bào học dẫn đến sự phân li kiểu hình 9:3:3:1 ở đời F2 là do:",
+        options: [
+          "A. sự phân li độc lập và tổ hợp tự do của các cặp nhiễm sắc thể tương đồng trong giảm phân và thụ tinh.",
+          "B. sự liên kết hoàn toàn giữa các gene quy định màu sắc và hình dạng hạt trên cùng một NST.",
+          "C. các gene quy định hai cặp tính trạng này tương tác bổ sung với nhau ở tế bào chất.",
+          "D. đột biến gene xảy ra làm xuất hiện các tổ hợp biến dị mới ở đời con."
+        ],
+        ans: 0,
+        explain: "Hai cặp gene nằm trên hai cặp NST tương đồng khác nhau nên phân li độc lập trong giảm phân và tổ hợp tự do trong thụ tinh tạo tỉ lệ 9:3:3:1."
+      },
+      {
+        id: "b8_p1_4", lessonId: 8, part: 1, type: "mcq",
         q: "Ở đậu Hà Lan, allele A quy định hoa đỏ trội hoàn toàn so với allele a quy định hoa trắng. Cho cây hoa đỏ F1 tự thụ phấn thu được F2. Lấy ngẫu nhiên một cây hoa đỏ ở F2, xác suất để cây này có kiểu gene đồng hợp tử (AA) là bao nhiêu?",
         options: ["A. 1/4.", "B. 1/2.", "C. 1/3.", "D. 2/3."],
         ans: 2,
@@ -987,6 +1341,16 @@
       },
       {
         id: "b8_p2_2", lessonId: 8, part: 2, type: "tf",
+        q: "Khi nghiên cứu sự di truyền đồng thời hai cặp tính trạng hình dạng hạt (tròn-nhăn) và màu sắc hạt (vàng-xanh) phân li độc lập ở đậu Hà Lan:",
+        items: [
+          { text: "a) Các cặp gene quy định các cặp tính trạng này phải nằm trên các cặp nhiễm sắc thể tương đồng khác nhau.", ans: true, exp: "Đúng. Điều kiện nghiệm đúng của quy luật phân li độc lập." },
+          { text: "b) Cơ thể dị hợp 2 cặp gene (AaBb) khi giảm phân bình thường sẽ tạo ra 4 loại giao tử với tỉ lệ 1:1:1:1.", ans: true, exp: "Đúng. Gồm AB, Ab, aB, ab với tỉ lệ bằng nhau 1/4." },
+          { text: "c) Trong phép lai AaBb × AaBb, ở đời con F2 có tổng cộng 16 tổ hợp giao tử và 9 loại kiểu gene khác nhau.", ans: true, exp: "Đúng. 4 × 4 = 16 tổ hợp; 3 × 3 = 9 loại kiểu gene." },
+          { text: "d) Tỉ lệ kiểu hình mỗi cặp tính trạng ở F2 (3 vàng : 1 xanh; 3 tròn : 1 nhăn) độc lập và tuân theo đúng tỉ lệ phép lai một cặp tính trạng.", ans: true, exp: "Đúng. (3:1) × (3:1) = 9:3:3:1." }
+        ]
+      },
+      {
+        id: "b8_p2_3", lessonId: 8, part: 2, type: "tf",
         q: "Một người chọn giống muốn xác định một cây đậu Hà Lan hạt vàng (tính trạng trội) có thuần chủng hay không:",
         items: [
           { text: "a) Phương pháp duy nhất là cho cây hạt vàng đó lai với một cây hạt xanh thuần chủng (phép lai phân tích).", ans: false, exp: "Sai. Ở thực vật tự thụ phấn như đậu Hà Lan, còn có thể cho cây đó tự thụ phấn." },
@@ -1015,18 +1379,30 @@
       },
       {
         id: "b8_p3_4", lessonId: 8, part: 3, type: "short",
+        q: "Mendel tiến hành cho 2 dòng đậu Hà Lan thuần chủng khác nhau về 3 cặp tính trạng phân li độc lập giao phấn thu được F1. Cho F1 tự thụ phấn thu được F2. Tổng số tổ hợp giao tử được tạo ra ở F2 là bao nhiêu?",
+        ans: "64",
+        explain: "F1 (AaBbDd) tạo 8 loại giao tử đực và 8 loại giao tử cái ⇒ Tổng số tổ hợp giao tử ở F2 = 8 × 8 = 64."
+      },
+      {
+        id: "b8_p3_5", lessonId: 8, part: 3, type: "short",
         q: "Ở đậu Hà Lan, allele A quy định hoa đỏ trội hoàn toàn so với allele a quy định hoa trắng. Xét các phép lai giữa hai cây hoa đỏ với nhau, có bao nhiêu phép lai cho đời con xuất hiện 100% cây hoa đỏ? (Tính cả phép lai thuận nghịch)",
         ans: "3",
         explain: "Gồm 3 phép lai: (1) AA × AA; (2) ♀AA × ♂Aa; (3) ♀Aa × ♂AA."
       },
       {
-        id: "b8_p3_5", lessonId: 8, part: 3, type: "short",
+        id: "b8_p3_6", lessonId: 8, part: 3, type: "short",
+        q: "Ở người, hệ nhóm máu ABO do một gene gồm 3 allele Iᴬ, Iᴮ, Iᴼ nằm trên NST thường quy định. Trong quần thể người, có tối đa bao nhiêu loại kiểu gene quy định nhóm máu ABO?",
+        ans: "6",
+        explain: "Số kiểu gene tối đa = n(n+1)/2 = 3×4/2 = 6 kiểu gene (IᴬIᴬ, IᴬIᴼ, IᴮIᴮ, IᴮIᴼ, IᴬIᴮ, IᴼIᴼ)."
+      },
+      {
+        id: "b8_p3_7", lessonId: 8, part: 3, type: "short",
         q: "Ở loài hoa phấn, allele A quy định hoa đỏ trội không hoàn toàn so với allele a quy định hoa trắng; kiểu gene Aa quy định hoa hồng. Cho hai cây hoa hồng giao phấn với nhau. Tỉ lệ kiểu hình hoa hồng thu được ở đời con chiếm bao nhiêu phần trăm (%)?",
         ans: "50",
         explain: "Aa × Aa → 1/4 AA (đỏ) : 2/4 Aa (hồng) : 1/4 aa (trắng) ⇒ Tỉ lệ hoa hồng = 2/4 = 50%."
       },
 
-      // ==================== BÀI 9 ====================
+      // ==================== BÀI 9 (10 CÂU: 4 MCQ, 3 TF, 3 SHORT) ====================
       {
         id: "b9_p1_1", lessonId: 9, part: 1, type: "mcq",
         q: "Hiện tượng một allele không hoàn toàn át chế allele lặn tương ứng, làm xuất hiện kiểu hình trung gian ở cơ thể dị hợp tử được gọi là:",
@@ -1081,6 +1457,16 @@
         ]
       },
       {
+        id: "b9_p2_3", lessonId: 9, part: 2, type: "tf",
+        q: "Xét tác động đa hiệu của gene và mối quan hệ giữa kiểu gene, môi trường và kiểu hình:",
+        items: [
+          { text: "a) Hội chứng Marfan ở người do một gene đột biến chi phối đồng thời các đặc điểm: ngón tay dài, thể tinh thể mắt bị lệch, tim bị suy.", ans: true, exp: "Đúng. Đây là ví dụ kinh điển về tác động đa hiệu của gene ở người." },
+          { text: "b) Đột biến ở gene đa hiệu thường gây ra một chuỗi phản ứng sinh hóa dẫn đến thay đổi nhiều tính trạng trên cơ thể.", ans: true, exp: "Đúng. Sản phẩm protein của gene đa hiệu tham gia nhiều quá trình sinh lý/cấu trúc khác nhau." },
+          { text: "c) Thường biến là những biến đổi ở kiểu hình của cùng một kiểu gene trước các điều kiện môi trường sống khác nhau.", ans: true, exp: "Đúng. Thường biến không làm thay đổi kiểu gene nên không di truyền." },
+          { text: "d) Tập hợp tất cả các kiểu hình của cùng một kiểu gene tương ứng với các môi trường khác nhau được gọi là mức phản ứng.", ans: true, exp: "Đúng. Mức phản ứng do kiểu gene quy định nên di truyền được." }
+        ]
+      },
+      {
         id: "b9_p3_1", lessonId: 9, part: 3, type: "short",
         q: "Màu sắc hoa do 2 cặp gene không allele tương tác bổ sung (A-B- hoa đỏ; còn lại hoa trắng). Cho F1 dị hợp 2 cặp gene tự thụ phấn thu được F2. Tỉ lệ kiểu hình hoa trắng ở F2 chiếm bao nhiêu phần trăm (%)?",
         ans: "43.75",
@@ -1099,7 +1485,7 @@
         explain: "IᴬIᴼ × IᴮIᴼ → con máu O (IᴼIᴼ) = 1/2 × 1/2 = 1/4 = 25%."
       },
 
-      // ==================== BÀI 10 ====================
+      // ==================== BÀI 10 (17 CÂU: 8 MCQ, 4 TF, 5 SHORT) ====================
       {
         id: "b10_p1_1", lessonId: 10, part: 1, type: "mcq",
         q: "Nhận định KHÔNG đúng khi nói về nhiễm sắc thể giới tính là:",
@@ -1114,13 +1500,49 @@
       },
       {
         id: "b10_p1_2", lessonId: 10, part: 1, type: "mcq",
+        q: "Ở muỗi Aedes aegypti cặp NST giới tính tương đồng chỉ khác nhau 1 gene; ở người gene SRY trên NST Y quyết định giới tính nam. Cơ chế di truyền xác định giới tính là do:",
+        options: [
+          "A. nhiễm sắc thể giới tính X quy định.",
+          "B. nhiễm sắc thể giới tính Y quy định.",
+          "C. cặp nhiễm sắc thể giới tính XY quy định.",
+          "D. gene trên nhiễm sắc thể giới tính quy định."
+        ],
+        ans: 3,
+        explain: "Bản chất di truyền của sự xác định giới tính là do các gene quy định giới tính nằm trên NST giới tính (như gene SRY ở người)."
+      },
+      {
+        id: "b10_p1_3", lessonId: 10, part: 1, type: "mcq",
+        q: "Ở động vật có vú, tỉ lệ giới tính đực : cái trong tự nhiên thường là 1:1 là vì:",
+        options: [
+          "A. sự phân li cặp XY tạo tinh trùng X và Y tỉ lệ 1:1, kết hợp trứng qua quá trình giảm phân tạo XX và XY tỉ lệ 1:1.",
+          "B. sự phân li cặp XY tạo tinh trùng X và Y tỉ lệ 1:1, hai loại tinh trùng này kết hợp với trứng qua quá trình thụ tinh tạo ra hai loại hợp tử XX và XY tỉ lệ 1:1.",
+          "C. sự phân li cặp XX tạo trứng X và X, kết hợp tinh trùng tạo XX và XY tỉ lệ 1:1.",
+          "D. sự phân li cặp XY tạo tinh trùng X và Y, thụ tinh tạo ra 100% hợp tử XY."
+        ],
+        ans: 1,
+        explain: "Giới đực XY giảm phân tạo 2 loại tinh trùng X và Y ngang nhau; thụ tinh ngẫu nhiên với trứng X tạo hợp tử XX : XY = 1 : 1."
+      },
+      {
+        id: "b10_p1_4", lessonId: 10, part: 1, type: "mcq",
         q: "Năm 1910, Thomas Hunt Morgan đã phát hiện ra quy luật di truyền liên kết với giới tính khi sử dụng phương pháp:",
         options: ["A. lai thuận.", "B. lai nghịch.", "C. giao phối gần.", "D. lai thuận nghịch."],
         ans: 3,
         explain: "Kết quả phép lai thuận và lai nghịch khác nhau đã giúp Morgan phát hiện gene màu mắt ruồi giấm nằm trên NST X."
       },
       {
-        id: "b10_p1_3", lessonId: 10, part: 1, type: "mcq",
+        id: "b10_p1_5", lessonId: 10, part: 1, type: "mcq",
+        q: "Sự di truyền liên kết giới tính là sự di truyền của tính trạng do gene:",
+        options: [
+          "A. nằm trên nhiễm sắc thể giới tính X.",
+          "B. nằm trên nhiễm sắc thể giới tính Y.",
+          "C. nằm trên nhiễm sắc thể giới tính X và Y.",
+          "D. nằm trên nhiễm sắc thể giới tính X hoặc Y hoặc cả XY."
+        ],
+        ans: 3,
+        explain: "Gene liên kết giới tính có thể nằm trên vùng không tương đồng của X, vùng không tương đồng của Y, hoặc vùng tương đồng trên cả X và Y."
+      },
+      {
+        id: "b10_p1_6", lessonId: 10, part: 1, type: "mcq",
         q: "Đâu KHÔNG phải là ứng dụng hiểu biết về di truyền giới tính và liên kết với giới tính vào thực tiễn?",
         options: [
           "A. Lựa chọn đực, cái, điều khiển tỉ lệ đực cái theo mục tiêu sản xuất.",
@@ -1132,14 +1554,14 @@
         explain: "Bệnh thiếu máu hồng cầu hình liềm là đột biến gene trên NST thường, không liên quan đến NST giới tính."
       },
       {
-        id: "b10_p1_4", lessonId: 10, part: 1, type: "mcq",
+        id: "b10_p1_7", lessonId: 10, part: 1, type: "mcq",
         q: "Tằm đực cho nhiều sợi tơ hơn so với tằm cái, để có thể lựa chọn được những quả trứng nở ra tằm đực, người ta dựa vào:",
         options: ["A. kích thước của trứng tằm.", "B. hình thái của tằm mẹ.", "C. màu sắc của trứng.", "D. hình thái của tằm bố."],
         ans: 2,
         explain: "Nhờ kỹ thuật chuyển đoạn gene quy định màu vỏ trứng lên NST giới tính để phân biệt trứng đực/cái sớm qua màu sắc."
       },
       {
-        id: "b10_p1_5", lessonId: 10, part: 1, type: "mcq",
+        id: "b10_p1_8", lessonId: 10, part: 1, type: "mcq",
         q: "Ở người, bệnh mù màu do một gene lặn (m) nằm trên vùng không tương đồng của NST X quy định. Cặp bố mẹ nào sau đây có thể sinh con trai bị bệnh mù màu với xác suất 25%?",
         options: ["A. XᴹXᵐ × XᴹY.", "B. XᴹXᴹ × XᴹY.", "C. XᵐXᵐ × XᴹY.", "D. XᵐXᵐ × XᵐY."],
         ans: 0,
@@ -1147,6 +1569,16 @@
       },
       {
         id: "b10_p2_1", lessonId: 10, part: 2, type: "tf",
+        q: "Mỗi nhận định sau đây là Đúng hay Sai về cặp nhiễm sắc thể giới tính?",
+        items: [
+          { text: "a) Nhiễm sắc thể giới tính chỉ tồn tại trong tế bào sinh dục, không tồn tại trong tế bào soma.", ans: false, exp: "Sai. NST giới tính tồn tại trong cả tế bào sinh dưỡng (soma) và tế bào sinh dục." },
+          { text: "b) Ở tất cả các loài động vật, nhiễm sắc thể giới tính chỉ gồm một cặp tương đồng, giống nhau giữa giới đực và giới cái.", ans: false, exp: "Sai. Đa số loài có 1 giới dị giao (như XY hoặc ZW) khác nhau về hình thái." },
+          { text: "c) Trên nhiễm sắc thể giới tính, ngoài các gene quy định tính đực, cái còn có các gene quy định các tính trạng thường.", ans: true, exp: "Đúng. Ví dụ gene quy định màu mắt ở ruồi giấm, đông máu ở người nằm trên X." },
+          { text: "d) Ở tất cả các loài động vật, cá thể cái có cặp NST giới tính XX, cá thể đực có cặp NST giới tính XY.", ans: false, exp: "Sai. Ở chim, gà, bướm, bò sát: đực ZZ, cái ZW; ở châu chấu: cái XX, đực XO." }
+        ]
+      },
+      {
+        id: "b10_p2_2", lessonId: 10, part: 2, type: "tf",
         q: "Mù màu là bệnh di truyền do gene lặn nằm trên vùng không tương đồng của NST X. Các nhận định sau Đúng hay Sai?",
         items: [
           { text: "a) Bệnh có thể di truyền cho thế hệ sau.", ans: true, exp: "Đúng. Là bệnh di truyền liên kết với NST X." },
@@ -1156,13 +1588,59 @@
         ]
       },
       {
-        id: "b10_p2_2", lessonId: 10, part: 2, type: "tf",
-        q: "Về nhiệt độ quy định giới tính (TSD): Ở rùa biển, >31°C nở toàn rùa cái, <27,7°C nở toàn rùa đực; T_piv là nhiệt độ tỉ lệ đực và cái bằng nhau:",
+        id: "b10_p2_3", lessonId: 10, part: 2, type: "tf",
+        q: "Ở báo gấm, đốm nâu (Xᴺ) trội hoàn toàn so với đốm đen (Xⁿ) trên vùng không tương đồng của X. Một con đực đốm đen (XⁿY) giao phối với con cái đốm nâu sinh được 4 báo con, trong đó có 1 con cái đốm đen:",
+        items: [
+          { text: "a) Kiểu gene của mẹ là XᴺXⁿ.", ans: true, exp: "Đúng. Vì sinh con cái đốm đen (XⁿXⁿ) nên mẹ đốm nâu phải mang Xⁿ ⇒ XᴺXⁿ." },
+          { text: "b) Trong 4 con báo ở đời con, có thể có con báo đực đốm nâu.", ans: true, exp: "Đúng. XᴺXⁿ × XⁿY tạo ra tỉ lệ 1/4 XᴺY (đực đốm nâu)." },
+          { text: "c) Xác suất sinh ra con báo cái đốm nâu là 50%.", ans: false, exp: "Sai. Xác suất sinh con cái đốm nâu (XᴺXⁿ) là 1/4 = 25%." },
+          { text: "d) Lông đốm đen dễ gặp ở con cái hơn là con đực.", ans: false, exp: "Sai. Tính trạng lặn trên X luôn dễ biểu hiện ở giới dị giao (con đực XⁿY) hơn con cái (XⁿXⁿ)." }
+        ]
+      },
+      {
+        id: "b10_p2_4", lessonId: 10, part: 2, type: "tf",
+        q: "Quan sát đồ thị nhiệt độ quy định giới tính (TSD): Rùa biển >31°C nở toàn cái, <27,7°C nở toàn đực; T_piv là nhiệt độ tỉ lệ đực = cái (50:50). Các nhận định sau Đúng hay Sai?",
+        visual: `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <div class="bg-white rounded-lg p-2 border border-slate-200 text-center">
+              <svg viewBox="0 0 130 85" class="w-full h-20 mx-auto">
+                <line x1="20" y1="10" x2="20" y2="70" stroke="#334155" stroke-width="1.5"/>
+                <line x1="20" y1="70" x2="120" y2="70" stroke="#334155" stroke-width="1.5"/>
+                <path d="M22,18 L52,18 C68,18 72,66 92,66 L118,66" stroke="#0284c7" stroke-width="2.5" fill="none"/>
+                <line x1="70" y1="12" x2="70" y2="70" stroke="#94a3b8" stroke-dasharray="3 2"/>
+                <text x="62" y="81" font-size="8" fill="#475569">T_piv</text>
+                <text x="6" y="18" font-size="8" fill="#475569">1</text><text x="6" y="70" font-size="8" fill="#475569">0</text>
+              </svg>
+              <div class="text-[11px] font-bold text-slate-700">1A: Rùa biển (đực giảm)</div>
+            </div>
+            <div class="bg-white rounded-lg p-2 border border-slate-200 text-center">
+              <svg viewBox="0 0 130 85" class="w-full h-20 mx-auto">
+                <line x1="20" y1="10" x2="20" y2="70" stroke="#334155" stroke-width="1.5"/>
+                <line x1="20" y1="70" x2="120" y2="70" stroke="#334155" stroke-width="1.5"/>
+                <path d="M22,66 L50,66 C68,66 72,18 92,18 L118,18" stroke="#16a34a" stroke-width="2.5" fill="none"/>
+                <line x1="70" y1="12" x2="70" y2="70" stroke="#94a3b8" stroke-dasharray="3 2"/>
+                <text x="62" y="81" font-size="8" fill="#475569">T_piv</text>
+                <text x="6" y="18" font-size="8" fill="#475569">1</text><text x="6" y="70" font-size="8" fill="#475569">0</text>
+              </svg>
+              <div class="text-[11px] font-bold text-slate-700">1B: Thằn lằn (đực tăng)</div>
+            </div>
+            <div class="bg-white rounded-lg p-2 border border-slate-200 text-center">
+              <svg viewBox="0 0 130 85" class="w-full h-20 mx-auto">
+                <line x1="20" y1="10" x2="20" y2="70" stroke="#334155" stroke-width="1.5"/>
+                <line x1="20" y1="70" x2="120" y2="70" stroke="#334155" stroke-width="1.5"/>
+                <path d="M22,66 L38,66 C52,66 52,18 70,18 C88,18 88,66 102,66 L118,66" stroke="#ea580c" stroke-width="2.5" fill="none"/>
+                <text x="55" y="81" font-size="8" fill="#475569">Nhiệt độ</text>
+                <text x="6" y="18" font-size="8" fill="#475569">1</text><text x="6" y="70" font-size="8" fill="#475569">0</text>
+              </svg>
+              <div class="text-[11px] font-bold text-slate-700">1C: Cá sấu (hình chuông)</div>
+            </div>
+          </div>
+        `,
         items: [
           { text: "a) Nhiệt độ quy định giới tính (TSD) là nhiệt độ môi trường tác động lên quá trình phát triển phôi quyết định giới tính.", ans: true, exp: "Đúng. Nhiệt độ ấp trứng quyết định giới tính phôi ở nhiều loài bò sát." },
           { text: "b) T_piv là nhiệt độ mà tại đó tỉ lệ của mỗi giới tính từ 5% đến 95%.", ans: false, exp: "Sai. T_piv là nhiệt độ mà tỉ lệ đực và cái bằng nhau (50% – 50%)." },
-          { text: "c) Ở loài có kiểu đồ thị tỉ lệ đực tăng theo nhiệt độ, khi nhiệt độ ấp trứng lớn hơn T_piv thì tỉ lệ đực lớn hơn tỉ lệ cái.", ans: true, exp: "Đúng. Vì khi nhiệt độ vượt T_piv đường cong tỉ lệ đực tăng lên trên 50%." },
-          { text: "d) Nếu biến đổi khí hậu theo xu hướng tăng nhiệt độ Trái đất thì quần thể rùa biển trong tương lai có tỉ lệ con đực chiếm ưu thế.", ans: false, exp: "Sai. Ở rùa biển, nhiệt độ cao (>31°C) nở toàn con cái ⇒ con cái sẽ chiếm ưu thế." }
+          { text: "c) Theo hình 1B, khi nhiệt độ ấp trứng lớn hơn T_piv thì tỉ lệ đực lớn hơn tỉ lệ cái.", ans: true, exp: "Đúng. Ở hình 1B đường cong tỉ lệ đực đi lên, vượt quá 50% khi nhiệt độ > T_piv." },
+          { text: "d) Nếu biến đổi khí hậu theo xu hướng tăng nhiệt độ Trái đất thì quần thể rùa biển trong tương lai có tỉ lệ con đực chiếm ưu thế.", ans: false, exp: "Sai. Ở rùa biển (hình 1A), nhiệt độ cao (>31°C) nở toàn con cái ⇒ con cái sẽ chiếm ưu thế." }
         ]
       },
       {
@@ -1173,26 +1651,110 @@
       },
       {
         id: "b10_p3_2", lessonId: 10, part: 3, type: "short",
+        q: "Ở đàn bò rừng Konza Prairie, bệnh 'vòng chân thỏ' do gene lặn trên vùng không tương đồng của NST X quy định. Bò đực bình thường (XᴺY) giao phối với bò cái bình thường mang gene bệnh (XᴺXⁿ). Cơ hội sinh ra một con bò đực bình thường là bao nhiêu %?",
+        ans: "25",
+        explain: "XᴺY × XᴺXⁿ → 1/4 XᴺXᴺ : 1/4 XᴺXⁿ : 1/4 XᴺY (đực bình thường) : 1/4 XⁿY ⇒ 25%."
+      },
+      {
+        id: "b10_p3_3", lessonId: 10, part: 3, type: "short",
         q: "Bệnh loạn dưỡng cơ Duchenne do gene lặn nằm trên vùng không tương đồng của NST X. Bố bình thường (XᴬY) kết hôn với mẹ bình thường mang gene bệnh (XᴬXᵃ). Xác suất đứa con sinh ra mang gene bệnh chiếm bao nhiêu %?",
         ans: "50",
         explain: "Đời con: 1/4 XᴬXᴬ : 1/4 XᴬXᵃ : 1/4 XᴬY : 1/4 XᵃY ⇒ Các con mang gene bệnh (XᴬXᵃ và XᵃY) chiếm 2/4 = 50%."
       },
       {
-        id: "b10_p3_3", lessonId: 10, part: 3, type: "short",
+        id: "b10_p3_4", lessonId: 10, part: 3, type: "short",
         q: "Ở gà (trống ZZ, mái ZW), lông vằn trội hoàn toàn so với lông đen (gene trên Z). Ở phép lai nghịch: gà trống lông đen (ZᵃZᵃ) × gà mái lông vằn (ZᴬW), xác suất thu được gà trống lông vằn là bao nhiêu %?",
         ans: "50",
         explain: "ZᵃZᵃ × ZᴬW → 1/2 ZᴬZᵃ (trống lông vằn) : 1/2 ZᵃW (mái lông đen) ⇒ 50%."
       },
       {
-        id: "b10_p3_4", lessonId: 10, part: 3, type: "short",
+        id: "b10_p3_5", lessonId: 10, part: 3, type: "short",
         q: "Người đàn ông mắc bệnh máu khó đông (XᵃY) kết hôn với vợ không bệnh sinh con gái không bệnh. Người con gái lấy chồng không bệnh, xác suất sinh con trai bị bệnh là bao nhiêu %?",
         ans: "25",
         explain: "Người con gái nhận Xᵃ từ bố nên có kiểu gene XᴬXᵃ. Lấy chồng bình thường (XᴬY) ⇒ xác suất sinh con trai bị bệnh (XᵃY) = 1/4 = 25%."
       },
 
-      // ==================== BÀI 11 ====================
+      // ==================== BÀI 11 (17 CÂU: 11 MCQ, 2 TF, 4 SHORT) ====================
       {
         id: "b11_p1_1", lessonId: 11, part: 1, type: "mcq",
+        q: "Sơ đồ dưới đây tóm tắt cơ sở tế bào học giải thích hiện tượng di truyền hai tính trạng của thí nghiệm Morgan (không có trao đổi chéo, tạo 2 loại giao tử BV và bv). Nhận định nào đúng?",
+        visual: `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex justify-center">
+            <svg viewBox="0 0 340 70" class="w-full max-w-md h-16">
+              <rect x="10" y="12" width="16" height="46" rx="6" fill="#bfdbfe" stroke="#1d4ed8"/>
+              <text x="18" y="28" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">B</text>
+              <text x="18" y="48" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">V</text>
+              <rect x="30" y="12" width="16" height="46" rx="6" fill="#fecdd3" stroke="#be123c"/>
+              <text x="38" y="28" text-anchor="middle" font-size="10" font-weight="bold" fill="#881337">b</text>
+              <text x="38" y="48" text-anchor="middle" font-size="10" font-weight="bold" fill="#881337">v</text>
+              <text x="95" y="38" font-size="11" font-weight="bold" fill="#334155">Giảm phân (Không TĐC) →</text>
+              <rect x="240" y="12" width="16" height="46" rx="6" fill="#bfdbfe" stroke="#1d4ed8"/>
+              <text x="248" y="28" text-anchor="middle" font-size="9" font-weight="bold">B</text><text x="248" y="48" text-anchor="middle" font-size="9" font-weight="bold">V</text>
+              <rect x="262" y="12" width="16" height="46" rx="6" fill="#bfdbfe" stroke="#1d4ed8"/>
+              <text x="270" y="28" text-anchor="middle" font-size="9" font-weight="bold">B</text><text x="270" y="48" text-anchor="middle" font-size="9" font-weight="bold">V</text>
+              <rect x="290" y="12" width="16" height="46" rx="6" fill="#fecdd3" stroke="#be123c"/>
+              <text x="298" y="28" text-anchor="middle" font-size="9" font-weight="bold">b</text><text x="298" y="48" text-anchor="middle" font-size="9" font-weight="bold">v</text>
+              <rect x="312" y="12" width="16" height="46" rx="6" fill="#fecdd3" stroke="#be123c"/>
+              <text x="320" y="28" text-anchor="middle" font-size="9" font-weight="bold">b</text><text x="320" y="48" text-anchor="middle" font-size="9" font-weight="bold">v</text>
+            </svg>
+          </div>
+        `,
+        options: [
+          "A. Mô tả hai cặp gene trên hai cặp nhiễm sắc thể, liên kết hoàn toàn.",
+          "B. Mô tả hai cặp gene trên một cặp nhiễm sắc thể, liên kết hoàn toàn.",
+          "C. Mô tả hai cặp gene trên 1 cặp nhiễm sắc thể, liên kết không hoàn toàn.",
+          "D. Các gene di truyền phân li độc lập."
+        ],
+        ans: 1,
+        explain: "Hai cặp gene (B,b và V,v) cùng nằm trên 1 cặp NST tương đồng và không trao đổi chéo nên chỉ tạo 2 loại giao tử liên kết (BV và bv) → liên kết hoàn toàn."
+      },
+      {
+        id: "b11_p1_2", lessonId: 11, part: 1, type: "mcq",
+        q: "Sơ đồ dưới đây mô tả hai cặp gene trên 1 cặp NST có xảy ra trao đổi chéo giữa 2 chromatid khác nguồn tạo ra 4 loại giao tử (BV, Bv, bV, bv). Nhận định nào đúng?",
+        visual: `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex justify-center">
+            <svg viewBox="0 0 340 70" class="w-full max-w-md h-16">
+              <rect x="10" y="12" width="16" height="46" rx="6" fill="#bfdbfe" stroke="#1d4ed8"/>
+              <text x="18" y="28" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">B</text>
+              <text x="18" y="48" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">V</text>
+              <rect x="30" y="12" width="16" height="46" rx="6" fill="#fecdd3" stroke="#be123c"/>
+              <text x="38" y="28" text-anchor="middle" font-size="10" font-weight="bold" fill="#881337">b</text>
+              <text x="38" y="48" text-anchor="middle" font-size="10" font-weight="bold" fill="#881337">v</text>
+              <text x="95" y="38" font-size="11" font-weight="bold" fill="#e11d48">Có trao đổi chéo (TĐC) →</text>
+              <rect x="240" y="12" width="16" height="46" rx="6" fill="#bfdbfe" stroke="#1d4ed8"/>
+              <text x="248" y="28" text-anchor="middle" font-size="9" font-weight="bold">B</text><text x="248" y="48" text-anchor="middle" font-size="9" font-weight="bold">V</text>
+              <rect x="262" y="12" width="16" height="46" rx="6" fill="#fde68a" stroke="#d97706"/>
+              <text x="270" y="28" text-anchor="middle" font-size="9" font-weight="bold">B</text><text x="270" y="48" text-anchor="middle" font-size="9" font-weight="bold">v</text>
+              <rect x="290" y="12" width="16" height="46" rx="6" fill="#fde68a" stroke="#d97706"/>
+              <text x="298" y="28" text-anchor="middle" font-size="9" font-weight="bold">b</text><text x="298" y="48" text-anchor="middle" font-size="9" font-weight="bold">V</text>
+              <rect x="312" y="12" width="16" height="46" rx="6" fill="#fecdd3" stroke="#be123c"/>
+              <text x="320" y="28" text-anchor="middle" font-size="9" font-weight="bold">b</text><text x="320" y="48" text-anchor="middle" font-size="9" font-weight="bold">v</text>
+            </svg>
+          </div>
+        `,
+        options: [
+          "A. Mô tả hai cặp gene trên hai cặp nhiễm sắc thể, liên kết hoàn toàn.",
+          "B. Mô tả hai cặp gene trên một cặp nhiễm sắc thể, liên kết hoàn toàn.",
+          "C. Mô tả hai cặp gene trên 1 cặp nhiễm sắc thể, liên kết không hoàn toàn.",
+          "D. Các gene di truyền phân li độc lập."
+        ],
+        ans: 2,
+        explain: "Có trao đổi chéo giữa 2 chromatid khác nguồn tạo thêm 2 loại giao tử hoán vị (Bv và bV) → liên kết không hoàn toàn (hoán vị gene)."
+      },
+      {
+        id: "b11_p1_3", lessonId: 11, part: 1, type: "mcq",
+        q: "Nhận định nào sau đây về di truyền liên kết hoàn toàn (liên kết gene) là đúng?",
+        options: [
+          "A. Các gene gần nhau trên cùng một nhiễm sắc thể có xu hướng di truyền cùng nhau.",
+          "B. Hiện tượng này thường xảy ra sự trao đổi chéo giữa 2 trong 4 chromatid ở kì đầu giảm phân I.",
+          "C. Số nhóm liên kết tương đương với số nhiễm sắc thể trong bộ lưỡng bội 2n.",
+          "D. Luôn làm xuất hiện nhiều biến dị tổ hợp mới."
+        ],
+        ans: 0,
+        explain: "Các gene nằm gần nhau trên cùng 1 NST có xu hướng di truyền cùng nhau tạo thành nhóm gene liên kết (số nhóm liên kết = n)."
+      },
+      {
+        id: "b11_p1_4", lessonId: 11, part: 1, type: "mcq",
         q: "Nhận định nào sau đây đúng về hoán vị gene?",
         options: [
           "A. Là hiện tượng các allele tương ứng của một gene trao đổi vị trí cho nhau trên cặp NST tương đồng.",
@@ -1204,7 +1766,7 @@
         explain: "Hoán vị gene là sự trao đổi chéo các allele tương ứng giữa 2 chromatid khác nguồn trong cặp NST kép tương đồng; tần số luôn ≤ 50%."
       },
       {
-        id: "b11_p1_2", lessonId: 11, part: 1, type: "mcq",
+        id: "b11_p1_5", lessonId: 11, part: 1, type: "mcq",
         q: "Bản đồ di truyền biểu diễn thông tin nào sau đây?",
         options: [
           "A. Số lượng và trình tự các nucleotide trong mỗi gene.",
@@ -1216,7 +1778,31 @@
         explain: "Bản đồ di truyền (bản đồ liên kết) biểu diễn thứ tự và khoảng cách tương đối (đơn vị cM) giữa các gene trên NST."
       },
       {
-        id: "b11_p1_3", lessonId: 11, part: 1, type: "mcq",
+        id: "b11_p1_6", lessonId: 11, part: 1, type: "mcq",
+        q: "Liên kết gene là:",
+        options: [
+          "A. hiện tượng các gene trên cùng một nhiễm sắc thể luôn di truyền cùng nhau.",
+          "B. hiện tượng các gene trên các nhiễm sắc thể khác nhau luôn di truyền cùng nhau.",
+          "C. hiện tượng các tính trạng trên cùng một nhiễm sắc thể luôn di truyền cùng nhau.",
+          "D. hiện tượng các tính trạng trên các nhiễm sắc thể khác nhau luôn di truyền cùng nhau."
+        ],
+        ans: 0,
+        explain: "Liên kết gene là hiện tượng các gene nằm trên cùng một NST di truyền cùng nhau."
+      },
+      {
+        id: "b11_p1_7", lessonId: 11, part: 1, type: "mcq",
+        q: "Cơ sở tế bào học giải thích cho hiện tượng liên kết gene là:",
+        options: [
+          "A. mỗi gene nằm trên các NST khác nhau nên phân li cùng nhau.",
+          "B. mỗi gene nằm trên NST tại một vị trí xác định gọi là locus, các gene phân bố dọc chiều dài NST, khi NST phân li trong giảm phân dẫn tới các gene trên cùng một NST phân li cùng nhau.",
+          "C. các NST phân li trong giảm phân dẫn tới các gene ở các NST khác nhau phân li cùng nhau.",
+          "D. các NST không phân li trong giảm phân dẫn tới các gene trên cùng một NST phân li cùng nhau."
+        ],
+        ans: 1,
+        explain: "Vì các gene phân bố dọc theo chiều dài của cùng một NST nên khi NST phân li về giao tử, các gene trên đó cũng đi cùng nhau."
+      },
+      {
+        id: "b11_p1_8", lessonId: 11, part: 1, type: "mcq",
         q: "Trong tế bào, các gene nằm trên cùng một nhiễm sắc thể:",
         options: [
           "A. luôn giống nhau về số lượng, thành phần và trật tự nucleotide.",
@@ -1228,7 +1814,7 @@
         explain: "Các gene nằm trên cùng một NST tạo thành một nhóm gene liên kết và có xu hướng di truyền cùng nhau."
       },
       {
-        id: "b11_p1_4", lessonId: 11, part: 1, type: "mcq",
+        id: "b11_p1_9", lessonId: 11, part: 1, type: "mcq",
         q: "Khi nói về hoán vị gene, phát biểu nào sau đây KHÔNG đúng?",
         options: [
           "A. Hoán vị gene là sự trao đổi các allele tương ứng trên hai chromatid khác nguồn gốc.",
@@ -1240,8 +1826,59 @@
         explain: "Hoán vị gene phải xảy ra giữa hai chromatid KHÁC nguồn gốc (không chị em), không phải cùng nguồn gốc."
       },
       {
+        id: "b11_p1_10", lessonId: 11, part: 1, type: "mcq",
+        q: "Phát biểu nào sau đây là đúng về bản đồ di truyền?",
+        options: [
+          "A. Khoảng cách giữa các gene được tính bằng khoảng cách từ gene đó đến tâm động.",
+          "B. Bản đồ di truyền là sơ đồ phân bố các gene trên nhiễm sắc thể của một loài.",
+          "C. Bản đồ di truyền cho ta biết tương quan trội, lặn của các gene.",
+          "D. Bản đồ di truyền là sơ đồ về trình tự sắp xếp của các nucleotide trong phân tử DNA."
+        ],
+        ans: 1,
+        explain: "Bản đồ di truyền biểu diễn sự phân bố (thứ tự và khoảng cách tương đối tính bằng cM) của các gene trên NST của loài."
+      },
+      {
+        id: "b11_p1_11", lessonId: 11, part: 1, type: "mcq",
+        q: "Bản đồ di truyền là:",
+        options: [
+          "A. Sơ đồ phân bố các tính trạng trên các nhiễm sắc thể của một loài.",
+          "B. Sơ đồ phân bố các kiểu hình trên các nhiễm sắc thể của một loài.",
+          "C. Sơ đồ phân bố các DNA trên các nhiễm sắc thể của một loài.",
+          "D. Sơ đồ phân bố các gene trên các nhiễm sắc thể của một loài."
+        ],
+        ans: 3,
+        explain: "Bản đồ di truyền là sơ đồ phân bố các gene (locus) trên các NST của một loài."
+      },
+      {
         id: "b11_p2_1", lessonId: 11, part: 2, type: "tf",
-        q: "Bản đồ di truyền của 4 gene liên kết theo thứ tự A – D – B – C trên một NST, biết khoảng cách AC = 28 cM, BC = 12 cM, DC = 18 cM:",
+        q: "Hội chứng Bloom (nhạy cảm ánh nắng, suy giảm miễn dịch) do đột biến lặn trong gene BLM trên NST thường số 15. Các nhận định sau Đúng hay Sai?",
+        items: [
+          { text: "a) Tần số trao đổi giữa các nhiễm sắc tử chị em tăng cao có liên quan đến hội chứng Bloom.", ans: true, exp: "Đúng. Đột biến gene BLM (mã hóa helicase sửa chữa DNA) gây tăng mạnh tần số trao đổi chromatid chị em." },
+          { text: "b) Sự biểu hiện của bệnh phụ thuộc vào số lượng gene trong nhiễm sắc thể.", ans: false, exp: "Sai. Bệnh biểu hiện do mang cặp allele lặn đột biến trên gene BLM." },
+          { text: "c) Mẹ mắc bệnh Bloom sẽ chỉ di truyền allele gây bệnh cho con trai, bố truyền cho con gái.", ans: false, exp: "Sai. Gene nằm trên NST thường số 15 nên di truyền đồng đều cho cả con trai và con gái." },
+          { text: "d) Hàm lượng DNA trong nhiễm sắc thể tăng so với người bình thường.", ans: false, exp: "Sai. Đây là đột biến gene, không làm tăng hàm lượng DNA của NST." }
+        ]
+      },
+      {
+        id: "b11_p2_2", lessonId: 11, part: 2, type: "tf",
+        q: "Quan sát sơ đồ bản đồ di truyền của 4 gene liên kết A, D, B, C trên một nhiễm sắc thể dưới đây. Mỗi nhận định sau Đúng hay Sai?",
+        visual: `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex justify-center">
+            <svg viewBox="0 0 360 95" class="w-full max-w-md h-24">
+              <line x1="30" y1="45" x2="330" y2="45" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="30" cy="45" r="5" fill="#1d4ed8"/><text x="26" y="34" font-size="12" font-weight="bold" fill="#1d4ed8">A</text>
+              <circle cx="137" cy="45" r="5" fill="#1d4ed8"/><text x="133" y="34" font-size="12" font-weight="bold" fill="#1d4ed8">D</text>
+              <circle cx="201" cy="45" r="5" fill="#1d4ed8"/><text x="197" y="34" font-size="12" font-weight="bold" fill="#1d4ed8">B</text>
+              <circle cx="330" cy="45" r="5" fill="#1d4ed8"/><text x="326" y="34" font-size="12" font-weight="bold" fill="#1d4ed8">C</text>
+              <line x1="30" y1="16" x2="330" y2="16" stroke="#475569" stroke-width="1.5"/>
+              <text x="180" y="12" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">AC = 28 cM</text>
+              <line x1="201" y1="65" x2="330" y2="65" stroke="#0d9488" stroke-width="1.5"/>
+              <text x="265" y="62" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f766e">BC = 12 cM</text>
+              <line x1="137" y1="84" x2="330" y2="84" stroke="#e11d48" stroke-width="1.5"/>
+              <text x="233" y="81" text-anchor="middle" font-size="10" font-weight="bold" fill="#be123c">DC = 18 cM</text>
+            </svg>
+          </div>
+        `,
         items: [
           { text: "a) Khoảng cách giữa gene D và B là 16 cM.", ans: false, exp: "Sai. DB = DC − BC = 18 − 12 = 6 cM." },
           { text: "b) Khoảng cách giữa gene A và B là 18 cM.", ans: false, exp: "Sai. AB = AC − BC = 28 − 12 = 16 cM." },
@@ -1274,7 +1911,7 @@
         explain: "Cặp Aa tạo 2 loại giao tử; cặp BD/bd khi có hoán vị tạo 4 loại giao tử ⇒ Tối đa = 2 × 4 = 8 loại giao tử."
       },
 
-      // ==================== BÀI 12 ====================
+      // ==================== BÀI 12 (15 CÂU: 6 MCQ, 5 TF, 4 SHORT) ====================
       {
         id: "b12_p1_1", lessonId: 12, part: 1, type: "mcq",
         q: "Đột biến nhiễm sắc thể là những biến đổi liên quan đến:",
@@ -1321,6 +1958,43 @@
         explain: "Cặp NST số 21 có 3 chiếc (2n + 1) gọi là thể ba (Trisomy 21)."
       },
       {
+        id: "b12_p1_6", lessonId: 12, part: 1, type: "mcq",
+        q: "Hình dưới đây mô tả sự sắp xếp các allele trên 4 chromatid của cặp NST tương đồng trước và sau kỳ đầu I của giảm phân. Sự kiện trao đổi chéo đơn lẻ nào đã xảy ra?",
+        visual: `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-center gap-4 text-xs font-mono">
+            <div class="text-center">
+              <div class="font-sans font-bold text-slate-500 mb-1">Trước kỳ đầu I</div>
+              <div class="flex gap-1.5 justify-center">
+                <div class="px-1.5 py-1 rounded bg-blue-100 border border-blue-400 font-bold">A<br>B<br>C<br>D</div>
+                <div class="px-1.5 py-1 rounded bg-blue-100 border border-blue-400 font-bold">A<br>B<br>C<br>D</div>
+                <div class="w-1"></div>
+                <div class="px-1.5 py-1 rounded bg-rose-100 border border-rose-400 font-bold">a<br>b<br>c<br>d</div>
+                <div class="px-1.5 py-1 rounded bg-rose-100 border border-rose-400 font-bold">a<br>b<br>c<br>d</div>
+              </div>
+            </div>
+            <div class="text-xl font-bold text-slate-400">→</div>
+            <div class="text-center">
+              <div class="font-sans font-bold text-slate-500 mb-1">Sau kỳ đầu I</div>
+              <div class="flex gap-1.5 justify-center">
+                <div class="px-1.5 py-1 rounded bg-blue-100 border border-blue-400 font-bold">A<br>B<br>C<br>D</div>
+                <div class="px-1.5 py-1 rounded bg-amber-100 border border-amber-500 font-bold">A<br>B<br>C<br><span class="text-rose-600">d</span></div>
+                <div class="w-1"></div>
+                <div class="px-1.5 py-1 rounded bg-amber-100 border border-amber-500 font-bold">a<br>b<br>c<br><span class="text-blue-700">D</span></div>
+                <div class="px-1.5 py-1 rounded bg-rose-100 border border-rose-400 font-bold">a<br>b<br>c<br>d</div>
+              </div>
+            </div>
+          </div>
+        `,
+        options: [
+          "A. Sự trao đổi chéo xảy ra ở vùng nằm giữa gene A và B trên hai chromatid khác nguồn.",
+          "B. Sự trao đổi chéo xảy ra ở vùng nằm giữa gene A và B trên hai chromatid cùng nguồn.",
+          "C. Sự trao đổi chéo xảy ra ở vùng nằm giữa gene C và D trên hai chromatid khác nguồn của một cặp NST tương đồng.",
+          "D. Sự trao đổi chéo xảy ra ở vùng nằm giữa gene C và D trên hai chromatid cùng nguồn."
+        ],
+        ans: 2,
+        explain: "Chỉ có cặp allele D và d đổi chỗ cho nhau (tạo ABCd và abcD), chứng tỏ trao đổi chéo xảy ra ở vùng giữa gene C và D trên 2 chromatid khác nguồn."
+      },
+      {
         id: "b12_p2_1", lessonId: 12, part: 2, type: "tf",
         q: "Khi nói về các dạng đột biến cấu trúc nhiễm sắc thể và hệ quả sinh học:",
         items: [
@@ -1332,12 +2006,74 @@
       },
       {
         id: "b12_p2_2", lessonId: 12, part: 2, type: "tf",
-        q: "Khi xét về cơ chế phát sinh và biểu hiện của đột biến lệch bội và đa bội:",
+        q: "Khi xét về cơ chế phát sinh và biểu hiện của đột biến lệch bội:",
         items: [
           { text: "a) Đột biến lệch bội phát sinh do sự không phân li của một hoặc một số cặp NST trong quá trình phân bào (nguyên phân hoặc giảm phân).", ans: true, exp: "Đúng. Rối loạn phân li ở 1 hay vài cặp NST tạo ra đột biến lệch bội." },
           { text: "b) Sự kết hợp giữa giao tử thừa 1 NST (n + 1) với giao tử bình thường (n) trong thụ tinh sẽ hình thành hợp tử thể ba (2n + 1).", ans: true, exp: "Đúng. (n + 1) + n = 2n + 1 (thể ba)." },
-          { text: "c) Hội chứng Turner ở nữ (XO) và hội chứng Klinefelter ở nam (XXY) đều là các dạng đột biến thuộc thể đa bội chẵn.", ans: false, exp: "Sai. Đây là các dạng đột biến lệch bội ở cặp NST giới tính (2n − 1 và 2n + 1)." },
-          { text: "d) Các giống cây ăn quả tam bội (3n) như dưa hấu, nho tam bội thường không có hạt do quá trình giảm phân tạo giao tử bị rối loạn nghiêm trọng.", ans: true, exp: "Đúng. Bộ NST 3n lẻ không thể ghép cặp bình thường trong giảm phân nên bất thụ (không hạt)." }
+          { text: "c) Ở người, các dạng đột biến thể một (2n − 1) xảy ra ở các cặp NST thường đều gây chết thai nhi ở giai đoạn phôi sớm.", ans: true, exp: "Đúng. Mất 1 NST thường gây mất cân bằng hệ gene cực nghiêm trọng nên gây chết phôi sớm." },
+          { text: "d) Hội chứng Turner ở nữ (XO) và hội chứng Klinefelter ở nam (XXY) đều là các dạng đột biến thuộc thể đa bội chẵn.", ans: false, exp: "Sai. Đây là các dạng đột biến lệch bội ở cặp NST giới tính (2n − 1 và 2n + 1)." }
+        ]
+      },
+      {
+        id: "b12_p2_3", lessonId: 12, part: 2, type: "tf",
+        q: "Khi phân tích về đột biến đa bội và các ứng dụng trong thực tiễn chọn giống:",
+        items: [
+          { text: "a) Đột biến tự đa bội là hiện tượng số lượng NST trong tế bào tăng lên một số nguyên lần bộ đơn bội của cùng một loài (3n, 4n, 5n...).", ans: true, exp: "Đúng. Tự đa bội xảy ra trong nội bộ cùng một loài." },
+          { text: "b) Hóa chất colchicine ngăn cản sự hình thành thoi phân bào, khiến các chromatid sau khi nhân đôi không thể phân li, tạo ra tế bào tứ bội (4n).", ans: true, exp: "Đúng. Colchicine được dùng phổ biến để gây đa bội nhân tạo ở thực vật." },
+          { text: "c) Các giống cây ăn quả tam bội (3n) như dưa hấu, nho tam bội thường không có hạt do quá trình giảm phân tạo giao tử bị rối loạn nghiêm trọng.", ans: true, exp: "Đúng. Bộ NST 3n lẻ không thể ghép cặp bình thường trong giảm phân nên bất thụ (không hạt)." },
+          { text: "d) Thể song nhị bội (dị đa bội) có thể được hình thành trực tiếp sau phép lai xa giữa hai loài khác nhau mà không cần trải qua quá trình đa bội hóa con lai.", ans: false, exp: "Sai. Con lai xa (nA + nB) thường bất thụ, phải qua đa bội hóa (2nA + 2nB) mới thành thể song nhị bội hữu thụ." }
+        ]
+      },
+      {
+        id: "b12_p2_4", lessonId: 12, part: 2, type: "tf",
+        q: "Về vai trò và tác hại của đột biến nhiễm sắc thể trong tiến hóa, chọn giống và y học:",
+        items: [
+          { text: "a) Đột biến mất đoạn nhỏ được các nhà khoa học ứng dụng để xác định vị trí của các gene (locus) trên nhiễm sắc thể.", ans: true, exp: "Đúng. Mất đoạn nào làm mất biểu hiện tính trạng nào sẽ suy ra vị trí gene trên đoạn đó." },
+          { text: "b) Phần lớn các đột biến nhiễm sắc thể đều gây hại cho thể đột biến do làm mất cân bằng nghiêm trọng hệ gene.", ans: true, exp: "Đúng. Đột biến NST ảnh hưởng đồng thời tới nhiều gene nên đa số gây hại." },
+          { text: "c) Đột biến chuyển đoạn tương hỗ giữa NST số 9 và NST số 22 ở người hình thành nên NST Philadelphia làm xuất hiện gene gây bệnh ung thư máu ác tính (leukemia).", ans: true, exp: "Đúng. Chuyển đoạn giữa NST 9 và 22 tạo NST Philadelphia gây ung thư máu mạn tính." },
+          { text: "d) Trong tiến hóa, các đột biến cấu trúc NST không có vai trò hình thành loài mới do các cá thể dị hợp tử chuyển đoạn luôn bị bất thụ hoàn toàn.", ans: false, exp: "Sai. Đột biến cấu trúc NST (đảo đoạn, chuyển đoạn) góp phần cách li sinh sản và hình thành loài mới." }
+        ]
+      },
+      {
+        id: "b12_p2_5", lessonId: 12, part: 2, type: "tf",
+        q: "Quan sát sơ đồ 4 dạng đột biến cấu trúc NST (A, B, C, D) dưới đây. Mỗi nhận định sau Đúng hay Sai?",
+        visual: `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] font-mono text-center">
+            <div class="bg-white p-2 rounded-lg border border-slate-200">
+              <div class="font-sans font-extrabold text-blue-800 mb-1">Hình A</div>
+              <div>ABCDEFGHI</div>
+              <div class="text-slate-400">↓</div>
+              <div class="font-bold text-rose-600">ABCGHI</div>
+              <div class="font-sans text-[10px] text-slate-500">(mất DEF)</div>
+            </div>
+            <div class="bg-white p-2 rounded-lg border border-slate-200">
+              <div class="font-sans font-extrabold text-blue-800 mb-1">Hình B</div>
+              <div>ABCDEFGHI</div>
+              <div class="text-slate-400">↓</div>
+              <div class="font-bold text-amber-600">ABFEDCGHI</div>
+              <div class="font-sans text-[10px] text-slate-500">(quay CDEF)</div>
+            </div>
+            <div class="bg-white p-2 rounded-lg border border-slate-200">
+              <div class="font-sans font-extrabold text-blue-800 mb-1">Hình C</div>
+              <div>ABCDEF + WXYZ</div>
+              <div class="text-slate-400">↓</div>
+              <div class="font-bold text-purple-600">ABC + DEFWXYZ</div>
+              <div class="font-sans text-[10px] text-slate-500">(gắn sang NST khác)</div>
+            </div>
+            <div class="bg-white p-2 rounded-lg border border-slate-200">
+              <div class="font-sans font-extrabold text-blue-800 mb-1">Hình D</div>
+              <div>ABCDEFGHI</div>
+              <div class="text-slate-400">↓</div>
+              <div class="font-bold text-emerald-600">ABCDEFGHIFGHI</div>
+              <div class="font-sans text-[10px] text-slate-500">(thêm FGHI)</div>
+            </div>
+          </div>
+        `,
+        items: [
+          { text: "a) A là dạng đột biến mất đoạn, B là dạng đột biến đảo đoạn, C là dạng đột biến lặp đoạn, D là dạng đột biến chuyển đoạn NST.", ans: false, exp: "Sai. C là chuyển đoạn (chuyển DEF sang NST WXYZ), còn D mới là lặp đoạn (lặp FGHI)." },
+          { text: "b) Nếu đột biến A xảy ra trên NST số 5 ở người gây hội chứng tiếng mèo kêu Cri-du-chat.", ans: true, exp: "Đúng. Hội chứng tiếng mèo kêu do mất đoạn cánh ngắn NST số 5." },
+          { text: "c) Đột biến C xảy ra khi một đoạn trên NST bị đứt ra và gắn vào một vị trí mới.", ans: true, exp: "Đúng. Đây là cơ chế của đột biến chuyển đoạn." },
+          { text: "d) Đột biến D có thể làm tăng cường sự biểu hiện của tính trạng.", ans: true, exp: "Đúng. Đột biến lặp đoạn làm tăng số lượng bản sao gene nên có thể tăng cường biểu hiện tính trạng (VD: lặp đoạn tăng hoạt tính amylase ở đại mạch)." }
         ]
       },
       {
@@ -1855,6 +2591,16 @@
       document.getElementById("q-type-badge").textContent = typeNames[q.type];
       document.getElementById("q-lesson-badge").textContent = `Bài ${q.lessonId}`;
       document.getElementById("q-text").textContent = q.q;
+
+      // Render optional visual (SVG diagram or table)
+      const visEl = document.getElementById("q-visual");
+      if (q.visual) {
+        visEl.innerHTML = q.visual;
+        visEl.classList.remove("hidden");
+      } else {
+        visEl.innerHTML = "";
+        visEl.classList.add("hidden");
+      }
 
       // Reset feedback & explanation
       document.getElementById("q-feedback").classList.add("hidden");
